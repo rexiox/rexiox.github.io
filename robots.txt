@@ -1,10 +1,20 @@
+
 # Rexiox — https://rexiox.co/
-# Search engines are welcome.
+
+# Allow search engines and AdMob
 User-agent: *
 Allow: /
 
-# Crawlers that collect pages to train or feed AI models are not.
-# (Google-Extended and Applebot-Extended only switch off AI use; they do not affect Google or Apple search.)
+User-agent: Google-adstxt
+Disallow:
+
+User-agent: Mediapartners-Google
+Disallow:
+
+User-agent: Googlebot
+Disallow:
+
+# Block AI crawlers
 User-agent: GPTBot
 User-agent: ChatGPT-User
 User-agent: ClaudeBot
