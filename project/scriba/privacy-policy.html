@@ -92,7 +92,7 @@ footer{background:var(--bg2);color:var(--muted);font-size:12px}
 <section id="summary"><div class="card"><h2><span class="n">00</span>At a glance</h2><div class="summary">
 <div class="key"><b>No account</b><span>You never sign up or log in to use Scriba.</span></div>
 <div class="key"><b>Your writing stays yours</b><span>Notes, folders, images and voice notes are stored only on your device. We can't read them.</span></div>
-<div class="key"><b>Ads only if you choose</b><span>On Android you can watch a short ad to try a Pro feature. Ads never appear on their own, Pro users never see them, and we never sell your data.</span></div>
+<div class="key"><b>Ads only if you choose</b><span>On Android you can watch a short ad to use a Pro feature. Ads never appear on their own, Pro users never see them, and we never sell your data.</span></div>
 <div class="key"><b>Limited diagnostics</b><span>On Android, Firebase sends us usage statistics and crash reports. They never contain what you write.</span></div>
 </div></div></section>
 <section id="who"><h2><span class="n">01</span>Who we are</h2>
@@ -101,7 +101,7 @@ footer{background:var(--bg2);color:var(--muted);font-size:12px}
 <section id="collect"><h2><span class="n">02</span>What we collect</h2>
 <p><strong>We never collect what you write.</strong> Your notes, folders, images, drawings, voice notes and their contents are never sent to us.</p>
 <p>The only information that can reach us is:</p><ul>
-<li><strong>Ad data (Android, only if you choose to watch an ad).</strong> Google AdMob shows the optional rewarded ads. See <a href="#ads">Rewarded ads</a> below.</li>
+<li><strong>Ad data (Android, once you have chosen to watch an ad).</strong> Google AdMob shows the optional rewarded ads. See <a href="#ads">Rewarded ads</a> below.</li>
 <li><strong>Usage statistics and crash reports (Android).</strong> The Android app uses Google Firebase Analytics and Firebase Crashlytics. See <a href="#diagnostics">Usage statistics &amp; crash reports</a> below.</li>
 <li><strong>Store crash reports.</strong> Google Play and Apple may also share anonymized crash and performance data with developers when you have enabled this in your device settings.</li>
 <li><strong>Purchases.</strong> Scriba Pro is bought through Google Play or the App Store, which handle payment. To check whether Pro is active, the app uses RevenueCat, which receives an anonymous app user ID, your purchase and subscription status, and basic device and app information. We never see your payment details.</li>
@@ -121,7 +121,7 @@ footer{background:var(--bg2);color:var(--muted);font-size:12px}
 </section>
 <section id="ads"><h2><span class="n">04</span>Rewarded ads</h2>
 <p>On <strong>Android</strong>, some Pro features show a <em>Watch an ad to use it</em> option. Ads appear <strong>only when you tap that option</strong>. Scriba has no banner, pop-up or app-open ads. If you watch the ad to the end, you get the reward described before the ad (for example, one export or a Pro theme). Scriba Pro users never see ads, and the iOS version has no ads.</p>
-<p>The ads come from <strong>Google AdMob</strong>, provided by Google. The ad SDK starts only when you first ask for an ad. When it loads or shows an ad, Google may collect:</p>
+<p>The ads come from <strong>Google AdMob</strong>, provided by Google. Scriba starts the ad SDK only after you first tap <em>Watch an ad</em>. After that, so that the next ad is ready without waiting, Scriba may load an ad in the background when an ad finishes or when you open a Pro feature that offers one. A loaded ad is shown only if you tap <em>Watch an ad</em>. When an ad is loaded or shown, Google may collect:</p>
 <ul>
 <li>the Android advertising ID and app set ID, where your device provides them;</li>
 <li>your IP address and the approximate location derived from it;</li>
@@ -131,7 +131,7 @@ footer{background:var(--bg2);color:var(--muted);font-size:12px}
 <p><strong>Consent:</strong> if you are in the European Economic Area, the United Kingdom, Switzerland or another region whose law requires it, Scriba shows Google's consent form the first time you choose to watch an ad, before any ad is requested. You can refuse consent. Depending on your choice, you will see non-personalized or limited ads, or none. Where US state privacy laws apply, the same form lets you opt out of the sale or sharing of your data for targeted ads.</p>
 <p><strong>Legal basis:</strong> your consent for personalized ads and for storing or reading identifiers on your device where the law requires it (GDPR Art. 6(1)(a), ePrivacy rules, KVKK Art. 5(1)); otherwise our legitimate interest in offering free access to Pro features (GDPR Art. 6(1)(f), KVKK Art. 5(2)(f)).</p>
 <p><strong>Where the data goes:</strong> Google may process ad data on servers outside your country, including in the United States, under the <a href="https://business.safety.google/adsprocessorterms/">Google Ads data protection terms</a>. You can read how Google uses data from apps that show its ads at <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use its services</a>.</p>
-<p><strong>Your choices:</strong> you can simply not tap <em>Watch an ad</em>. Then no ad data is collected. You can reset or delete your advertising ID, or opt out of ad personalization, in your Android settings (<em>Settings → Google → Ads</em> or <em>Settings → Privacy → Ads</em>). To change your consent choice, clear Scriba's app data or reinstall the app, and the consent form appears again the next time you choose to watch an ad.</p>
+<p><strong>Your choices:</strong> if you never tap <em>Watch an ad</em>, no ads are loaded and no ad data is collected. You can reset or delete your advertising ID, or opt out of ad personalization, in your Android settings (<em>Settings → Google → Ads</em> or <em>Settings → Privacy → Ads</em>). To change your consent choice, clear Scriba's app data or reinstall the app, and the consent form appears again the next time you choose to watch an ad.</p>
 </section>
 <section id="device"><h2><span class="n">05</span>Data stored on your device</h2>
 <table><tr><th>Data</th><th>Purpose</th></tr>
