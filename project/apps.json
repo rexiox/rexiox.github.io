@@ -20,9 +20,9 @@
         "category": "Utilities",
         "badge": "New",
         "icon": "https://rexiox.co/project/rempad/rempad-icon.png",
-        "rating": 0,
+        "rating": 5,
         "ratingCount": 0,
-        "downloads": "New",
+        "downloads": "100+",
         "storeUrl": "https://rexiox.co/#rempad",
         "stores": {
           "ios": "https://apps.apple.com/us/developer/resul-silay/id6835198683",
@@ -30,97 +30,6 @@
         },
         "platform": ["ios", "android"],
         "order": 1
-      },
-      {
-        "id": "scriba",
-        "enabled": true,
-        "title": "Scriba",
-        "description": "A calm place for notes, journals and stories.",
-        "category": "Productivity",
-        "badge": "",
-        "icon": "https://rexiox.co/project/scriba/scriba-logo.png",
-        "rating": 0,
-        "ratingCount": 0,
-        "downloads": "",
-        "storeUrl": "https://play.google.com/store/apps/details?id=co.rexiox.scriba",
-        "stores": {
-          "android": "https://play.google.com/store/apps/details?id=co.rexiox.scriba"
-        },
-        "platform": ["android"],
-        "order": 2
-      },
-      {
-        "id": "macropad",
-        "enabled": true,
-        "title": "Macropad Studio",
-        "description": "Turn your iPhone into a control deck for your Mac.",
-        "category": "Tools",
-        "badge": "",
-        "icon": "https://rexiox.co/assets/apps/macropad.png",
-        "rating": 0,
-        "ratingCount": 0,
-        "downloads": "",
-        "storeUrl": "https://apps.apple.com/us/app/macropad-studio/id6822714199",
-        "stores": {
-          "ios": "https://apps.apple.com/us/app/macropad-studio/id6822714199"
-        },
-        "platform": ["ios"],
-        "order": 3
-      },
-      {
-        "id": "sentinel",
-        "enabled": true,
-        "title": "Sentinel",
-        "description": "See your device's security state at a glance.",
-        "category": "Tools",
-        "badge": "Open source",
-        "icon": "https://rexiox.co/assets/apps/sentinel.webp",
-        "rating": 0,
-        "ratingCount": 0,
-        "downloads": "",
-        "storeUrl": "https://play.google.com/store/apps/details?id=com.rs.sentinel",
-        "stores": {
-          "android": "https://play.google.com/store/apps/details?id=com.rs.sentinel"
-        },
-        "platform": ["android"],
-        "order": 4
-      },
-      {
-        "id": "otix",
-        "enabled": true,
-        "title": "Otix",
-        "description": "Speed, fuel and battery on your Android Auto screen.",
-        "category": "Auto & Vehicles",
-        "badge": "Android Auto",
-        "icon": "https://rexiox.co/assets/apps/otix.webp",
-        "rating": 0,
-        "ratingCount": 0,
-        "downloads": "",
-        "storeUrl": "https://play.google.com/store/apps/details?id=com.otix",
-        "stores": {
-          "android": "https://play.google.com/store/apps/details?id=com.otix"
-        },
-        "platform": ["android"],
-        "order": 5
-      },
-      {
-        "id": "ikra",
-        "enabled": true,
-        "title": "Ikra - Quran",
-        "description": "Read and explore the Quran, ayah by ayah.",
-        "category": "Books & Reference",
-        "badge": "",
-        "icon": "https://rexiox.co/project/ikra/ikra-icon.png",
-        "rating": 0,
-        "ratingCount": 0,
-        "downloads": "",
-        "storeUrl": "https://apps.apple.com/app/id6835371550",
-        "stores": {
-          "ios": "https://apps.apple.com/app/id6835371550",
-          "android": "https://play.google.com/store/apps/details?id=com.ikra.quran"
-        },
-        "platform": ["ios", "android"],
-        "order": 6
       }
     ]
   }
