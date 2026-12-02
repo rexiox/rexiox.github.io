@@ -5,7 +5,7 @@
       "website": "https://rexiox.co"
     },
     "config": {
-      "enabled": true,
+      "enabled": false,
       "title": "More from Rexiox",
       "subtitle": "Discover apps made for you",
       "layout": "horizontal",
@@ -21,7 +21,7 @@
         "badge": "New",
         "icon": "https://rexiox.co/project/rempad/rempad-icon.png",
         "rating": 5,
-        "ratingCount": 0,
+        "ratingCount": 100,
         "downloads": "100+",
         "storeUrl": "https://rexiox.co/#rempad",
         "stores": {
