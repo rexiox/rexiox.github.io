@@ -5,7 +5,8 @@
       "website": "https://rexiox.co"
     },
     "config": {
-      "enabled": false,
+      "enabled": true,
+      "isHeaderVisible": false,
       "title": "More from Rexiox",
       "subtitle": "Discover apps made for you",
       "layout": "horizontal",
