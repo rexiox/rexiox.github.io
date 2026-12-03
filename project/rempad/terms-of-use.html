@@ -47,25 +47,35 @@
   a { color: var(--accent); }
   code { font-size: .9em; background: var(--soft); padding: 1px 5px; border-radius: 5px; }
   footer { text-align: center; color: var(--muted); font-size: .85rem; }
+  /* Language: one text at a time. Without JavaScript both stay visible, one under the other. */
+  .js [data-l] { display: none; }
+  .js [data-l].on { display: revert; }
+  html:not(.js) span[data-l="en"]::before { content: " · "; }
+  .lang-switch { display: inline-flex; padding: 3px; gap: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); }
+  nav .lang-switch a { border: 0; padding: 4px 14px; background: transparent; }
+  nav .lang-switch a.on { background: var(--accent); color: var(--card); }
 </style>
+<script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
 <main>
   <header>
     <h1>Rempad</h1>
-    <p>Kullanım Koşulları · Terms of Use</p>
+    <p><span data-l="tr">Kullanım Koşulları</span><span data-l="en">Terms of Use</span></p>
   </header>
 
   <nav>
-    <a href="#tr" hreflang="tr">Türkçe</a>
-    <a href="#en" hreflang="en">English</a>
-    <a href="privacy-policy.html">Gizlilik / Privacy</a>
+    <span class="lang-switch" role="group" aria-label="Dil / Language">
+      <a href="#tr" hreflang="tr" data-lang="tr">Türkçe</a>
+      <a href="#en" hreflang="en" data-lang="en">English</a>
+    </span>
+    <a href="privacy-policy.html"><span data-l="tr">Gizlilik Politikası</span><span data-l="en">Privacy Policy</span></a>
   </nav>
 
   <!-- ============================== TÜRKÇE ============================== -->
-  <section id="tr" lang="tr">
+  <section id="tr" lang="tr" data-l="tr">
     <h2>Kullanım Koşulları ve Son Kullanıcı Lisans Sözleşmesi</h2>
-    <p class="meta">Yürürlük tarihi: 15 Kasım 2026 · Son güncelleme: 15 Kasım 2026</p>
+    <p class="meta">Yürürlük tarihi: 15 Kasım 2026 · Son güncelleme: 3 Aralık 2026</p>
 
     <div class="box">
       <p><strong>Lütfen dikkatle okuyun.</strong> Bu koşullar; sorumluluğun
@@ -110,10 +120,40 @@
         Yazılım size satılmaz, lisanslanır. Mobil uygulamayı bir uygulama
         mağazasından edindiyseniz, lisans ayrıca o mağazanın kullanım kurallarına
         tabidir.</li>
-      <li>Yazılım şu anda ücretsizdir. Geliştirici, Yazılımın herhangi bir
-        özelliğini, sürümünü veya tamamını önceden bildirimde bulunmaksızın
-        değiştirme, askıya alma, ücretlendirme veya sonlandırma hakkını saklı tutar.
-        Geliştirici destek, bakım veya güncelleme sağlamakla yükümlü değildir.</li>
+      <li><strong>Ücretsiz sürüm ve Rempad Pro:</strong> Yazılımın temel özellikleri
+        ücretsizdir. Bazı özellikler ve sınırlar (ör. daha fazla bilgisayar veya TV,
+        yüksek kaliteli ekran görüntüsü, güç komutları, dosya işlemleri, gamepad,
+        uygulama kilidi) <strong>Rempad Pro</strong> ile açılır. Hangi özelliklerin Pro
+        olduğu ve ücretsiz sınırlar uygulama içinde gösterilir ve zaman içinde
+        değişebilir.</li>
+      <li><strong>Satın alma, abonelik ve iade:</strong> Rempad Pro, Apple App Store
+        veya Google Play üzerinden uygulama içi satın alma ile alınır; fiyat, süre ve
+        (varsa) ücretsiz deneme satın almadan önce mağaza ekranında gösterilir. Ödeme,
+        faturalandırma ve iadeler ilgili mağazanın koşullarına tabidir; Geliştirici
+        ödeme bilgilerinizi görmez. Abonelikler, mevcut dönemin bitiminden en az 24
+        saat önce mağaza hesabınızın abonelik ayarlarından iptal edilmedikçe aynı
+        süre ve fiyatla <strong>otomatik olarak yenilenir</strong>; ücret yenileme
+        tarihinden önceki 24 saat içinde mağaza hesabınızdan alınır. Ücretsiz
+        deneme, iptal edilmezse deneme sonunda ücretli aboneliğe dönüşür. İptal,
+        mevcut dönemin sonunda geçerli olur. Uygulamayı silmek aboneliği iptal
+        etmez. Satın almalarınızı aynı mağaza hesabıyla, Pro sayfasındaki “Satın
+        almaları geri yükle” ile başka cihazlara aktarabilirsiniz. Tüketici olarak
+        sahip olduğunuz emredici haklar saklıdır; dijital içeriğin anında ifasına
+        başlandığı için cayma hakkı, mevzuatın izin verdiği ölçüde mağazanın
+        kurallarına göre uygulanır.</li>
+      <li><strong>Ödüllü reklamlar:</strong> Bazı Pro özellikleri, isteğe
+        bağlı bir reklamı sonuna kadar izleyerek <strong>sınırlı bir süre</strong>
+        (ör. 30 veya 60 dakika) açılabilir. Reklamlar Google AdMob tarafından sunulur;
+        izleme sayısı özellik başına ve günlük olarak sınırlıdır. Ödül yalnızca
+        reklam tamamlandığında verilir, parasal değeri yoktur, devredilemez ve satın
+        alma yerine geçmez. Geliştirici sürelerini, sınırlarını ve hangi özelliklerin
+        reklamla açılabileceğini değiştirebilir veya bu seçeneği kaldırabilir.
+        Reklamlardaki ürün ve hizmetlerden reklam verenler sorumludur.</li>
+      <li>Geliştirici, Yazılımın herhangi bir özelliğini, sürümünü veya tamamını
+        değiştirme, askıya alma veya sonlandırma hakkını saklı tutar; ancak satın
+        aldığınız bir Pro dönemi boyunca Pro’nun genel kapsamını haklı bir sebep
+        olmadan esaslı şekilde daraltmaz. Geliştirici destek, bakım veya güncelleme
+        sağlamakla yükümlü değildir.</li>
     </ul>
 
     <h3>4. Yetkili ve hukuka uygun kullanım</h3>
@@ -339,9 +379,9 @@
   </section>
 
   <!-- ============================== ENGLISH ============================== -->
-  <section id="en" lang="en">
+  <section id="en" lang="en" data-l="en">
     <h2>Terms of Use and End-User License Agreement</h2>
-    <p class="meta">Effective date: November 15, 2026 · Last updated: November 15, 2026</p>
+    <p class="meta">Effective date: November 15, 2026 · Last updated: December 3, 2026</p>
 
     <div class="box">
       <p><strong>Please read carefully.</strong> These terms contain provisions that
@@ -383,10 +423,39 @@
         non-commercial purposes on devices you own or control. The Software is
         licensed, not sold. If you obtained the mobile app from an app store, the
         license is also subject to that store’s usage rules.</li>
-      <li>The Software is currently free of charge. The Developer reserves the right
-        to change, suspend, charge for or discontinue any feature, version or the
-        whole of the Software at any time without notice. The Developer has no
-        obligation to provide support, maintenance or updates.</li>
+      <li><strong>Free version and Rempad Pro:</strong> the core features of the
+        Software are free. Some features and limits (e.g. more computers or TVs,
+        high-quality screen view, power commands, file actions, gamepad, app lock)
+        are unlocked with <strong>Rempad Pro</strong>. Which features are Pro and the
+        free limits are shown in the app and may change over time.</li>
+      <li><strong>Purchases, subscriptions and refunds:</strong> Rempad Pro is bought
+        as an in-app purchase through the Apple App Store or Google Play; the price,
+        period and any free trial are shown on the store’s screen before you buy.
+        Payment, billing and refunds are governed by the store’s terms; the Developer
+        never sees your payment details. Subscriptions <strong>renew
+        automatically</strong> for the same period and price unless cancelled in your
+        store account’s subscription settings at least 24 hours before the end of
+        the current period; your store account is charged within the 24 hours before
+        renewal. A free trial becomes a paid subscription at its end unless
+        cancelled. Cancellation takes effect at the end of the current period.
+        Deleting the app does not cancel a subscription. You can bring your purchases
+        to other devices signed in to the same store account with “Restore
+        purchases” on the Pro page. Your mandatory consumer rights are not affected;
+        because performance of digital content begins immediately, any right of
+        withdrawal applies under the store’s rules to the extent the law allows.</li>
+      <li><strong>Rewarded ads:</strong> some Pro features can be opened
+        for a <strong>limited time</strong> (e.g. 30 or 60 minutes) by watching an
+        optional ad to the end. Ads are served by Google AdMob; the number of ads is
+        limited per feature and per day. The reward is granted only when the ad is
+        completed, has no monetary value, is not transferable and does not replace a
+        purchase. The Developer may change the durations, limits and which features
+        can be opened with ads, or remove this option. Advertisers are responsible
+        for the products and services in their ads.</li>
+      <li>The Developer reserves the right to change, suspend or discontinue any
+        feature, version or the whole of the Software; however, during a Pro period
+        you have paid for, the Developer will not materially reduce the overall scope
+        of Pro without a valid reason. The Developer has no obligation to provide
+        support, maintenance or updates.</li>
     </ul>
 
     <h3>4. Authorized and lawful use</h3>
@@ -615,13 +684,51 @@
     <p>Rexiox · <a href="mailto:contact.rexiox@gmail.com">contact.rexiox@gmail.com</a></p>
   </section>
 
-  <footer>© 2026 Rexiox · <a href="privacy-policy.html">Privacy Policy</a> · <a href="support.html">Support</a></footer>
+  <footer>© 2026 Rexiox · <a href="privacy-policy.html"><span data-l="tr">Gizlilik Politikası</span><span data-l="en">Privacy Policy</span></a> · <a href="support.html"><span data-l="tr">Destek</span><span data-l="en">Support</span></a></footer>
 </main>
 <script>
-  // Open the English text for non-Turkish readers unless a section was asked for.
-  try {
-    if (!location.hash && !/^tr\b/i.test(navigator.language || "")) location.replace("#en");
-  } catch (e) {}
+  // One language at a time: from the link (#tr / #en), the last choice, else the browser.
+  (function () {
+    var titles = { tr: "Rempad — Kullanım Koşulları", en: "Rempad — Terms of Use" };
+    function saved() { try { return localStorage.getItem("rempad-lang"); } catch (e) { return null; } }
+    function pick() {
+      var h = location.hash.slice(1);
+      if (h === "tr" || h === "en") return h;
+      var s = saved();
+      if (s === "tr" || s === "en") return s;
+      return /^tr\b/i.test(navigator.language || "") ? "tr" : "en";
+    }
+    function show(lang) {
+      document.querySelectorAll("[data-l]").forEach(function (el) {
+        el.classList.toggle("on", el.getAttribute("data-l") === lang);
+      });
+      document.querySelectorAll("[data-lang]").forEach(function (a) {
+        var on = a.getAttribute("data-lang") === lang;
+        a.classList.toggle("on", on);
+        a.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      // The other Rempad pages open in the same language.
+      document.querySelectorAll('a[href$=".html"], a[href*=".html#"]').forEach(function (a) {
+        a.setAttribute("href", a.getAttribute("href").split("#")[0] + "#" + lang);
+      });
+      document.documentElement.lang = lang;
+      document.title = titles[lang];
+    }
+    document.querySelectorAll("[data-lang]").forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        var lang = a.getAttribute("data-lang");
+        try { localStorage.setItem("rempad-lang", lang); } catch (err) {}
+        history.replaceState(null, "", "#" + lang);
+        show(lang);
+        window.scrollTo(0, 0);
+      });
+    });
+    window.addEventListener("hashchange", function () { show(pick()); });
+    show(pick());
+    // #tr / #en picks the language; it shouldn't scroll past the title and the switcher.
+    if (location.hash) window.addEventListener("load", function () { window.scrollTo(0, 0); });
+  })();
 </script>
 </body>
 </html>

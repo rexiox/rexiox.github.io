@@ -43,21 +43,31 @@
   .box { background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
   a { color: var(--accent); }
   footer { text-align: center; color: var(--muted); font-size: .85rem; }
+  /* Language: one text at a time. Without JavaScript both stay visible, one under the other. */
+  .js [data-l] { display: none; }
+  .js [data-l].on { display: revert; }
+  html:not(.js) span[data-l="en"]::before { content: " · "; }
+  .lang-switch { display: inline-flex; padding: 3px; gap: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); }
+  nav .lang-switch a { border: 0; padding: 4px 14px; background: transparent; }
+  nav .lang-switch a.on { background: var(--accent); color: var(--card); }
 </style>
+<script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
 <main>
   <header>
     <h1>Rempad</h1>
-    <p>Destek · Support</p>
+    <p><span data-l="tr">Destek</span><span data-l="en">Support</span></p>
   </header>
 
   <nav>
-    <a href="#tr" hreflang="tr">Türkçe</a>
-    <a href="#en" hreflang="en">English</a>
+    <span class="lang-switch" role="group" aria-label="Dil / Language">
+      <a href="#tr" hreflang="tr" data-lang="tr">Türkçe</a>
+      <a href="#en" hreflang="en" data-lang="en">English</a>
+    </span>
   </nav>
 
-  <section id="tr" lang="tr">
+  <section id="tr" lang="tr" data-l="tr">
     <h2>Destek</h2>
     <div class="box">
       <p>Soru, hata bildirimi ve önerileriniz için:
@@ -91,6 +101,45 @@
     <p>Yönetici olarak çalışan pencerelere, UAC istemlerine ve Ctrl+Alt+Del ekranına
       Windows güvenliği gereği girdi gönderilemez.</p>
 
+    <h3>Rempad Pro nedir, nasıl alırım?</h3>
+    <p>Rempad’in temel özellikleri ücretsizdir. Daha fazla bilgisayar ve TV, yüksek
+      kaliteli ekran görüntüsü, güç komutları, sınırsız dosya işlemi, gamepad ve
+      uygulama kilidi gibi özellikler Rempad Pro ile açılır. Uygulamada Ayarlar’daki
+      Pro kartına ya da kilitli bir özelliğe dokunun; satın alma App Store veya
+      Google Play üzerinden yapılır.</p>
+
+    <h3>Satın aldığım Pro görünmüyor / yeni telefona geçtim</h3>
+    <p>Pro sayfasında “Satın almaları geri yükle”ye dokunun. Satın almayı yaptığınız
+      App Store veya Google Play hesabıyla giriş yapmış olmanız gerekir. İnternet
+      bağlantısı olmadan Pro durumu güncellenemeyebilir.</p>
+
+    <h3>Aboneliği nasıl iptal ederim, iade alabilir miyim?</h3>
+    <p>Abonelikler mağaza üzerinden yönetilir: iPhone’da Ayarlar › Adınız ›
+      Abonelikler, Android’de Google Play › Profil › Ödemeler ve abonelikler ›
+      Abonelikler. Uygulamayı silmek aboneliği iptal etmez. İade talepleri Apple
+      (reportaproblem.apple.com) veya Google Play üzerinden yapılır.</p>
+
+    <h3>Reklam izleyerek bir özelliği nasıl açarım?</h3>
+    <p>Kilitli bir özelliğe dokunduğunuzda açılan sayfada “Reklam izle”yi seçin.
+      Reklamı sonuna kadar izlerseniz özellik belirtilen süre boyunca (ör. 30 dk)
+      açılır ve dokunduğunuz işlem kaldığı yerden devam eder. Bir özellik için günde
+      en fazla 3, toplamda günde 8 reklam izlenebilir. Reklam yarıda kapatılırsa
+      özellik açılmaz. Uygulama kilidi, gamepad düzenleyici ve fazladan bilgisayar/TV
+      reklamla açılmaz, yalnızca Pro’dadır.</p>
+
+    <h3>Reklam yüklenmiyor</h3>
+    <p>İnternet bağlantınızı kontrol edin ve biraz sonra tekrar deneyin. Bazen
+      bölgenizde gösterilecek reklam bulunmayabilir. Reklam onay formunda reklamları
+      reddettiyseniz Ayarlar › Yasal › “Reklam gizlilik tercihleri”nden seçiminizi
+      değiştirebilirsiniz.</p>
+
+    <h3>Reklam ve veri tercihlerimi nasıl değiştiririm?</h3>
+    <p>AB, Birleşik Krallık ve İsviçre’de uygulama içinde Ayarlar › Yasal › “Reklam
+      gizlilik tercihleri”ni kullanın. Android’de Ayarlar › Google › Reklamlar
+      bölümünden reklam kimliğinizi her yerde silebilirsiniz. iPhone’da Rempad
+      izleme izni istemez; reklam kimliğiniz (IDFA) kullanılmaz. Ayrıntılar:
+      <a href="privacy-policy.html">Gizlilik Politikası</a>.</p>
+
     <h3>Telefonumu kaybettim</h3>
     <p>Helper’da ilgili cihazı hemen kaldırın; o telefon bir daha bağlanamaz.</p>
 
@@ -100,7 +149,7 @@
       <a href="terms-of-use.html">Kullanım Koşulları</a>.</p>
   </section>
 
-  <section id="en" lang="en">
+  <section id="en" lang="en" data-l="en">
     <h2>Support</h2>
     <div class="box">
       <p>For questions, bug reports and suggestions:
@@ -132,6 +181,42 @@
     <p>Windows security prevents input to windows running as administrator, UAC
       prompts and the Ctrl+Alt+Del screen.</p>
 
+    <h3>What is Rempad Pro and how do I get it?</h3>
+    <p>Rempad’s core features are free. More computers and TVs, high-quality screen
+      view, power commands, unlimited file actions, the gamepad and the app lock are
+      unlocked with Rempad Pro. Tap the Pro card in Settings or any locked feature;
+      the purchase is made through the App Store or Google Play.</p>
+
+    <h3>My Pro purchase doesn’t show / I moved to a new phone</h3>
+    <p>Tap “Restore purchases” on the Pro page. You need to be signed in with the App
+      Store or Google Play account you bought it with. Without an internet
+      connection the Pro status may not update.</p>
+
+    <h3>How do I cancel a subscription or get a refund?</h3>
+    <p>Subscriptions are managed by the store: on iPhone, Settings › your name ›
+      Subscriptions; on Android, Google Play › Profile › Payments &amp; subscriptions ›
+      Subscriptions. Deleting the app does not cancel a subscription. Refunds are
+      requested from Apple (reportaproblem.apple.com) or Google Play.</p>
+
+    <h3>How do I open a feature by watching an ad?</h3>
+    <p>When you tap a locked feature, choose “Watch an ad” on the page that opens. If
+      you watch the ad to the end, the feature opens for the stated time (e.g. 30
+      min) and what you tapped picks up where you left off. You can watch up to 3 ads per
+      feature and 8 in total per day. If the ad is closed early, nothing is unlocked.
+      The app lock, the gamepad editor and extra computers/TVs can’t be opened with
+      an ad; they are Pro only.</p>
+
+    <h3>The ad doesn’t load</h3>
+    <p>Check your internet connection and try again in a moment. Sometimes there is
+      no ad available in your region. If you declined ads in the consent form, you
+      can change your choice in Settings › Legal › “Ad privacy choices”.</p>
+
+    <h3>How do I change my ad and data choices?</h3>
+    <p>In the EU, UK and Switzerland, use Settings › Legal › “Ad privacy choices” in
+      the app. On Android, you can delete your advertising ID anywhere in Settings ›
+      Google › Ads. On iPhone, Rempad does not ask to track you and your advertising
+      ID (IDFA) is not used. Details: <a href="privacy-policy.html">Privacy Policy</a>.</p>
+
     <h3>I lost my phone</h3>
     <p>Remove that device in the Helper right away; it can no longer connect.</p>
 
@@ -144,9 +229,48 @@
   <footer>© 2026 Rexiox · <a href="mailto:contact.rexiox@gmail.com">contact.rexiox@gmail.com</a></footer>
 </main>
 <script>
-  try {
-    if (!location.hash && !/^tr\b/i.test(navigator.language || "")) location.replace("#en");
-  } catch (e) {}
+  // One language at a time: from the link (#tr / #en), the last choice, else the browser.
+  (function () {
+    var titles = { tr: "Rempad — Destek", en: "Rempad — Support" };
+    function saved() { try { return localStorage.getItem("rempad-lang"); } catch (e) { return null; } }
+    function pick() {
+      var h = location.hash.slice(1);
+      if (h === "tr" || h === "en") return h;
+      var s = saved();
+      if (s === "tr" || s === "en") return s;
+      return /^tr\b/i.test(navigator.language || "") ? "tr" : "en";
+    }
+    function show(lang) {
+      document.querySelectorAll("[data-l]").forEach(function (el) {
+        el.classList.toggle("on", el.getAttribute("data-l") === lang);
+      });
+      document.querySelectorAll("[data-lang]").forEach(function (a) {
+        var on = a.getAttribute("data-lang") === lang;
+        a.classList.toggle("on", on);
+        a.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      // The other Rempad pages open in the same language.
+      document.querySelectorAll('a[href$=".html"], a[href*=".html#"]').forEach(function (a) {
+        a.setAttribute("href", a.getAttribute("href").split("#")[0] + "#" + lang);
+      });
+      document.documentElement.lang = lang;
+      document.title = titles[lang];
+    }
+    document.querySelectorAll("[data-lang]").forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        var lang = a.getAttribute("data-lang");
+        try { localStorage.setItem("rempad-lang", lang); } catch (err) {}
+        history.replaceState(null, "", "#" + lang);
+        show(lang);
+        window.scrollTo(0, 0);
+      });
+    });
+    window.addEventListener("hashchange", function () { show(pick()); });
+    show(pick());
+    // #tr / #en picks the language; it shouldn't scroll past the title and the switcher.
+    if (location.hash) window.addEventListener("load", function () { window.scrollTo(0, 0); });
+  })();
 </script>
 </body>
 </html>
