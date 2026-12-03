@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="tr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rempad Helper — İndir / Download</title>
-<meta name="description" content="Rempad Helper'ı macOS ve Windows için indirin. Telefonunuzu bilgisayarınız için kablosuz bir trackpad, klavye ve uzaktan kumandaya dönüştürün.">
+<title>Rempad Helper — Download</title>
+<meta name="description" content="Download Rempad Helper for macOS and Windows. Turn your phone into a wireless trackpad, keyboard and remote for your computer.">
 <link rel="icon" type="image/png" href="rempad-icon.png">
 <link rel="apple-touch-icon" href="rempad-icon.png">
 <style>
@@ -13,6 +13,7 @@
     --line: #d2d2d7; --soft: #fbfbfd; --accent: #0071e3; --accent-hover: #0077ed;
     --btn: #1d1d1f; --btn-text: #ffffff; --shadow: 0 2px 12px rgba(0,0,0,.06);
     --bezel: #1d1d1f; --bezel-ring: #3a3a3c;
+    --phone-w: clamp(220px, 26vw, 256px);
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -45,12 +46,6 @@
   .brand { display: flex; align-items: center; gap: 8px; color: var(--text); font-weight: 600; font-size: 15px; }
   .brand:hover { text-decoration: none; }
   .brand img { width: 22px; height: 22px; border-radius: 6px; }
-  .lang { display: flex; gap: 2px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 2px; }
-  .lang button {
-    border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 13px;
-    padding: 3px 12px; border-radius: 999px; cursor: pointer;
-  }
-  .lang button[aria-pressed="true"] { background: var(--btn); color: var(--btn-text); }
 
   main { max-width: 980px; margin: 0 auto; padding: 0 16px; }
 
@@ -103,14 +98,14 @@
   .nav-circle svg { width: 18px; height: 18px; }
 
   .gallery-track {
-    display: flex; gap: 22px; overflow-x: auto; padding: 10px 4px 20px;
+    display: flex; align-items: center; gap: 22px; overflow-x: auto; padding: 10px 4px 20px;
     scroll-snap-type: x mandatory; scroll-behavior: smooth;
     scrollbar-width: none; -ms-overflow-style: none;
   }
   .gallery-track::-webkit-scrollbar { display: none; }
 
   .phone-item {
-    flex: 0 0 auto; width: clamp(220px, 26vw, 256px);
+    flex: 0 0 auto; width: var(--phone-w);
     scroll-snap-align: start;
   }
   .phone-mockup {
@@ -125,9 +120,6 @@
     transform: translateY(-5px);
     box-shadow: 0 22px 46px rgba(0,0,0,.22), inset 0 0 0 1.5px var(--accent);
   }
-  .phone-mockup[data-type="video"] {
-    cursor: pointer;
-  }
   .phone-screen {
     width: 100%; height: 100%; border-radius: 30px; overflow: hidden;
     background: #0a0a0c; position: relative;
@@ -136,6 +128,17 @@
   .phone-screen video {
     width: 100%; height: 100%; object-fit: cover; display: block;
   }
+
+  /* Wide video cards */
+  .video-item {
+    flex: 0 0 auto; width: clamp(300px, 64vw, 600px);
+    scroll-snap-align: start;
+  }
+  .video-item .phone-mockup {
+    aspect-ratio: 16 / 10; border-radius: 26px; padding: 5px; cursor: pointer;
+  }
+  .video-item .phone-screen { border-radius: 21px; background: #000; }
+  .video-item .phone-screen video { object-fit: contain; }
 
   /* Video Card Overlay */
   .video-overlay {
@@ -148,7 +151,7 @@
     background: linear-gradient(180deg, rgba(0,0,0,.25) 0%, rgba(0,0,0,.1) 50%, rgba(0,0,0,.55) 100%);
   }
   .play-pill {
-    width: 54px; height: 54px; border-radius: 50%;
+    width: 60px; height: 60px; border-radius: 50%;
     background: rgba(28, 28, 30, .72);
     backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
     border: 1px solid rgba(255, 255, 255, .28);
@@ -161,7 +164,7 @@
     background: var(--accent);
     border-color: transparent;
   }
-  .play-pill svg { width: 22px; height: 22px; margin-left: 2px; }
+  .play-pill svg { width: 24px; height: 24px; margin-left: 2px; }
   .video-tag {
     position: absolute; top: 14px; left: 14px;
     padding: 4px 10px; border-radius: 999px;
@@ -196,6 +199,7 @@
     box-shadow: 0 24px 80px rgba(0,0,0,.7); border: 2px solid rgba(255,255,255,.15);
     display: block; background: #000;
   }
+  .lightbox video { max-width: min(1100px, 84vw); border-radius: 20px; }
   .lightbox [hidden] { display: none !important; }
 
   .lb-btn {
@@ -263,17 +267,19 @@
   .footer-links a:last-child { border-right: 0; }
   .footer-links a:hover { color: var(--text); }
 
-  [data-lang="en"] [lang="tr"], [data-lang="tr"] [lang="en"] { display: none !important; }
-
   @media (max-width: 600px) {
     .gallery-nav { display: none; }
     .phone-item { width: 210px; }
+    .video-item { width: 84vw; }
     .phone-mockup { border-radius: 28px; padding: 3px; }
     .phone-screen { border-radius: 25px; }
+    .video-item .phone-mockup { border-radius: 20px; padding: 4px; }
+    .video-item .phone-screen { border-radius: 16px; }
     .lb-prev { left: 10px; }
     .lb-next { right: 10px; }
     .lightbox img,
     .lightbox video { max-width: 90vw; max-height: 78vh; border-radius: 24px; }
+    .lightbox video { border-radius: 14px; }
   }
 
   @media (max-width: 480px) {
@@ -284,7 +290,7 @@
   }
 </style>
 </head>
-<body data-lang="tr">
+<body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-download" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M8 2v8.5M4.5 7 8 10.5 11.5 7M3 13.5h10"/></symbol>
@@ -299,10 +305,6 @@
 <div class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="index.html"><img src="rempad-icon.png" alt=""> Rempad</a>
-    <div class="lang" role="group" aria-label="Language">
-      <button type="button" data-set-lang="tr" aria-pressed="true">TR</button>
-      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
-    </div>
   </div>
 </div>
 
@@ -310,40 +312,25 @@
   <section class="hero">
     <img class="icon" src="rempad-icon.png" alt="Rempad" width="128" height="128">
     <p class="eyebrow">Rempad Helper</p>
-    <h1>
-      <span lang="tr">Telefonunuz,<br>bilgisayarınızın kumandası.</span>
-      <span lang="en">Your phone,<br>your computer's remote.</span>
-    </h1>
-    <p class="lead">
-      <span lang="tr">Rempad Helper'ı bilgisayarınıza kurun; telefonunuz aynı Wi-Fi ağı üzerinden kablosuz trackpad, klavye ve uzaktan kumandaya dönüşsün.</span>
-      <span lang="en">Install Rempad Helper on your computer and turn your phone into a wireless trackpad, keyboard and remote over your Wi-Fi network.</span>
-    </p>
+    <h1>Your phone,<br>your computer's remote.</h1>
+    <p class="lead">Install Rempad Helper on your computer and turn your phone into a wireless trackpad, keyboard and remote over your Wi-Fi network.</p>
 
     <div class="primary" id="primary" hidden>
       <a class="btn" id="primary-btn" href="#downloads" download>
         <svg><use href="#i-download"/></svg>
         <span id="primary-label"></span>
       </a>
-      <a href="#downloads">
-        <span lang="tr">Diğer platformlar ›</span>
-        <span lang="en">Other platforms ›</span>
-      </a>
+      <a href="#downloads">Other platforms ›</a>
     </div>
-    <p class="version"><span lang="tr">Sürüm</span><span lang="en">Version</span> 0.2.0</p>
+    <p class="version">Version 0.2.0</p>
   </section>
 
-  <!-- Tanıtım Videosu ve Mobil Uygulama Ekran Görüntüleri -->
+  <!-- Promo videos and app screenshots -->
   <section class="gallery-section" id="gallery">
     <div class="gallery-head">
       <div>
-        <h2 class="section-title">
-          <span lang="tr">Yakından bakın.</span>
-          <span lang="en">Take a closer look.</span>
-        </h2>
-        <p class="section-sub">
-          <span lang="tr">Trackpad, klavye, medya ve kısayol kontrolleri tek uygulamada.</span>
-          <span lang="en">Trackpad, keyboard, media and shortcut controls in one app.</span>
-        </p>
+        <h2 class="section-title">Take a closer look.</h2>
+        <p class="section-sub">Trackpad, keyboard, media and shortcut controls in one app.</p>
       </div>
       <div class="gallery-nav">
         <button type="button" class="nav-circle" id="gal-prev" aria-label="Previous item">
@@ -356,13 +343,13 @@
     </div>
 
     <div class="gallery-track" id="gallery-track">
-      <!-- Tanıtım Videosu (Akışın Başı) -->
-      <div class="phone-item" id="promo-video">
-        <div class="phone-mockup" id="promo-video-card" data-index="0" data-type="video" data-src="https://github.com/rexiox/rexiox.github.io/raw/refs/heads/main/project/rempad/promotion.mov" role="button" tabindex="0" aria-label="Play promotion video">
+      <!-- iPad promo video (first) -->
+      <div class="video-item" id="ipad-video">
+        <div class="phone-mockup" id="ipad-video-card" data-type="video" data-src="https://github.com/rexiox/rexiox.github.io/raw/refs/heads/main/project/rempad/iPad-promotion.mov" role="button" tabindex="0" aria-label="Play iPad promotion video">
           <div class="phone-screen">
-            <video src="https://github.com/rexiox/rexiox.github.io/raw/refs/heads/main/project/rempad/promotion.mov#t=0.5" muted playsinline preload="metadata"></video>
+            <video src="https://github.com/rexiox/rexiox.github.io/raw/refs/heads/main/project/rempad/iPad-promotion.mov#t=0.5" muted playsinline preload="metadata"></video>
             <div class="video-overlay">
-              <span class="video-tag"><span class="video-dot"></span><span lang="tr">Tanıtım</span><span lang="en">Video</span></span>
+              <span class="video-tag"><span class="video-dot"></span>iPad Video</span>
               <div class="play-pill">
                 <svg><use href="#i-play"/></svg>
               </div>
@@ -371,51 +358,66 @@
         </div>
       </div>
 
-      <!-- Telefon Ekran Görüntüleri -->
-      <div class="phone-item">
-        <div class="phone-mockup" data-index="1" data-type="image" role="button" tabindex="0" aria-label="Screenshot 1">
+      <!-- Promo video -->
+      <div class="video-item" id="promo-video">
+        <div class="phone-mockup" id="promo-video-card" data-type="video" data-src="https://github.com/rexiox/rexiox.github.io/raw/refs/heads/main/project/rempad/promotion.mov" role="button" tabindex="0" aria-label="Play promotion video">
           <div class="phone-screen">
-            <img src="./assets/image/1-phone.png" alt="Rempad ekran görüntüsü 1" loading="lazy">
+            <video src="https://github.com/rexiox/rexiox.github.io/raw/refs/heads/main/project/rempad/promotion.mov#t=0.5" muted playsinline preload="metadata"></video>
+            <div class="video-overlay">
+              <span class="video-tag"><span class="video-dot"></span>Video</span>
+              <div class="play-pill">
+                <svg><use href="#i-play"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phone screenshots -->
+      <div class="phone-item">
+        <div class="phone-mockup" data-type="image" role="button" tabindex="0" aria-label="Screenshot 1">
+          <div class="phone-screen">
+            <img src="./assets/image/1-phone.png" alt="Rempad screenshot 1" loading="lazy">
           </div>
         </div>
       </div>
 
       <div class="phone-item">
-        <div class="phone-mockup" data-index="2" data-type="image" role="button" tabindex="0" aria-label="Screenshot 2">
+        <div class="phone-mockup" data-type="image" role="button" tabindex="0" aria-label="Screenshot 2">
           <div class="phone-screen">
-            <img src="./assets/image/2-phone.png" alt="Rempad ekran görüntüsü 2" loading="lazy">
+            <img src="./assets/image/2-phone.png" alt="Rempad screenshot 2" loading="lazy">
           </div>
         </div>
       </div>
 
       <div class="phone-item">
-        <div class="phone-mockup" data-index="3" data-type="image" role="button" tabindex="0" aria-label="Screenshot 3">
+        <div class="phone-mockup" data-type="image" role="button" tabindex="0" aria-label="Screenshot 3">
           <div class="phone-screen">
-            <img src="./assets/image/3-phone.png" alt="Rempad ekran görüntüsü 3" loading="lazy">
+            <img src="./assets/image/3-phone.png" alt="Rempad screenshot 3" loading="lazy">
           </div>
         </div>
       </div>
 
       <div class="phone-item">
-        <div class="phone-mockup" data-index="4" data-type="image" role="button" tabindex="0" aria-label="Screenshot 4">
+        <div class="phone-mockup" data-type="image" role="button" tabindex="0" aria-label="Screenshot 4">
           <div class="phone-screen">
-            <img src="./assets/image/4-phone.png" alt="Rempad ekran görüntüsü 4" loading="lazy">
+            <img src="./assets/image/4-phone.png" alt="Rempad screenshot 4" loading="lazy">
           </div>
         </div>
       </div>
 
       <div class="phone-item">
-        <div class="phone-mockup" data-index="5" data-type="image" role="button" tabindex="0" aria-label="Screenshot 5">
+        <div class="phone-mockup" data-type="image" role="button" tabindex="0" aria-label="Screenshot 5">
           <div class="phone-screen">
-            <img src="./assets/image/5-phone.png" alt="Rempad ekran görüntüsü 5" loading="lazy">
+            <img src="./assets/image/5-phone.png" alt="Rempad screenshot 5" loading="lazy">
           </div>
         </div>
       </div>
 
       <div class="phone-item">
-        <div class="phone-mockup" data-index="6" data-type="image" role="button" tabindex="0" aria-label="Screenshot 6">
+        <div class="phone-mockup" data-type="image" role="button" tabindex="0" aria-label="Screenshot 6">
           <div class="phone-screen">
-            <img src="./assets/image/6-phone.png" alt="Rempad ekran görüntüsü 6" loading="lazy">
+            <img src="./assets/image/6-phone.png" alt="Rempad screenshot 6" loading="lazy">
           </div>
         </div>
       </div>
@@ -423,33 +425,21 @@
   </section>
 
   <section id="downloads">
-    <h2 class="section-title">
-      <span lang="tr">Rempad Helper'ı indirin</span>
-      <span lang="en">Download Rempad Helper</span>
-    </h2>
-    <p class="section-sub">
-      <span lang="tr">Bilgisayarınıza uygun paketi seçin.</span>
-      <span lang="en">Choose the package for your computer.</span>
-    </p>
+    <h2 class="section-title">Download Rempad Helper</h2>
+    <p class="section-sub">Choose the package for your computer.</p>
 
     <div class="grid">
       <article class="card" data-os="mac">
         <div class="card-head">
           <svg class="os-icon"><use href="#i-apple"/></svg>
           <h3>macOS</h3>
-          <span class="badge" hidden><span lang="tr">Önerilen</span><span lang="en">Recommended</span></span>
+          <span class="badge" hidden>Recommended</span>
         </div>
-        <p>
-          <span lang="tr">macOS için disk görüntüsü (.dmg). Kurulumdan sonra Erişilebilirlik ve Ekran Kaydı izinlerini verin.</span>
-          <span lang="en">Disk image (.dmg) for macOS. After installing, grant Accessibility and Screen Recording.</span>
-        </p>
+        <p>Disk image (.dmg) for macOS. After installing, grant Accessibility and Screen Recording.</p>
         <div class="pkg" data-arch="arm64">
           <div class="pkg-info">
             <div class="pkg-name">macOS (arm64)</div>
-            <div class="pkg-file">
-              <span lang="tr">Apple Silicon · M1, M2, M3, M4</span>
-              <span lang="en">Apple silicon · M1, M2, M3, M4</span>
-            </div>
+            <div class="pkg-file">Apple silicon · M1, M2, M3, M4</div>
           </div>
           <a class="btn" href="https://github.com/rexiox/rexiox.github.io/raw/refs/heads/main/project/rempad/download/Rempad-Helper-v0.2.0-macos-arm64.dmg" download>
             <svg><use href="#i-download"/></svg> .dmg
@@ -458,10 +448,7 @@
         <div class="pkg" data-arch="x64">
           <div class="pkg-info">
             <div class="pkg-name">macOS (x64)</div>
-            <div class="pkg-file">
-              <span lang="tr">Intel işlemcili Mac</span>
-              <span lang="en">Intel-based Mac</span>
-            </div>
+            <div class="pkg-file">Intel-based Mac</div>
           </div>
           <a class="btn" href="https://github.com/rexiox/rexiox.github.io/raw/refs/heads/main/project/rempad/download/Rempad-Helper-v0.2.0-macos-x64.dmg" download>
             <svg><use href="#i-download"/></svg> .dmg
@@ -473,19 +460,13 @@
         <div class="card-head">
           <svg class="os-icon"><use href="#i-windows"/></svg>
           <h3>Windows</h3>
-          <span class="badge" hidden><span lang="tr">Önerilen</span><span lang="en">Recommended</span></span>
+          <span class="badge" hidden>Recommended</span>
         </div>
-        <p>
-          <span lang="tr">Windows 10 ve 11 (64-bit). İlk açılışta güvenlik duvarı isteminde özel ağlara izin verin.</span>
-          <span lang="en">Windows 10 and 11 (64-bit). On first launch, allow private networks in the firewall prompt.</span>
-        </p>
+        <p>Windows 10 and 11 (64-bit). On first launch, allow private networks in the firewall prompt.</p>
         <div class="pkg" data-arch="exe">
           <div class="pkg-info">
             <div class="pkg-name">Windows (x64) · Setup</div>
-            <div class="pkg-file">
-              <span lang="tr">Kurulum sihirbazı (.exe)</span>
-              <span lang="en">Setup wizard (.exe)</span>
-            </div>
+            <div class="pkg-file">Setup wizard (.exe)</div>
           </div>
           <a class="btn" href="https://github.com/rexiox/rexiox.github.io/raw/refs/heads/main/project/rempad/download/Rempad-Helper-v0.2.0-windows-x64-setup.exe" download>
             <svg><use href="#i-download"/></svg> .exe
@@ -494,10 +475,7 @@
         <div class="pkg" data-arch="msi">
           <div class="pkg-info">
             <div class="pkg-name">Windows (x64) · MSI</div>
-            <div class="pkg-file">
-              <span lang="tr">Windows Installer paketi (.msi)</span>
-              <span lang="en">Windows Installer package (.msi)</span>
-            </div>
+            <div class="pkg-file">Windows Installer package (.msi)</div>
           </div>
           <a class="btn secondary" href="https://github.com/rexiox/rexiox.github.io/raw/refs/heads/main/project/rempad/download/Rempad-Helper-v0.2.0-windows-x64.msi" download>
             <svg><use href="#i-download"/></svg> .msi
@@ -508,36 +486,30 @@
   </section>
 
   <section>
-    <h2 class="section-title">
-      <span lang="tr">Üç adımda hazır.</span>
-      <span lang="en">Ready in three steps.</span>
-    </h2>
-    <p class="section-sub"> </p>
+    <h2 class="section-title">Ready in three steps.</h2>
+    <p class="section-sub"> </p>
     <div class="steps">
       <div class="step">
         <div class="num">1</div>
-        <h4><span lang="tr">Helper'ı kurun</span><span lang="en">Install the Helper</span></h4>
-        <p><span lang="tr">Yukarıdan bilgisayarınıza uygun paketi indirip açın.</span><span lang="en">Download the package for your computer above and open it.</span></p>
+        <h4>Install the Helper</h4>
+        <p>Download the package for your computer above and open it.</p>
       </div>
       <div class="step">
         <div class="num">2</div>
-        <h4><span lang="tr">Aynı ağa bağlanın</span><span lang="en">Join the same network</span></h4>
-        <p><span lang="tr">Telefonunuz ve bilgisayarınız aynı Wi-Fi ağında olsun.</span><span lang="en">Keep your phone and computer on the same Wi-Fi network.</span></p>
+        <h4>Join the same network</h4>
+        <p>Keep your phone and computer on the same Wi-Fi network.</p>
       </div>
       <div class="step">
         <div class="num">3</div>
-        <h4><span lang="tr">Eşleyin</span><span lang="en">Pair</span></h4>
-        <p><span lang="tr">Helper'da "Yeni cihaz eşle"ye basın, QR kodu tarayın veya PIN'i girin.</span><span lang="en">Click "Pair new device" in the Helper, scan the QR code or enter the PIN.</span></p>
+        <h4>Pair</h4>
+        <p>Click "Pair new device" in the Helper, scan the QR code or enter the PIN.</p>
       </div>
     </div>
-    <p class="note">
-      <span lang="tr">Rempad'i yalnızca kendi bilgisayarınızda ve güvendiğiniz özel ağlarda kullanın. Sorun mu yaşıyorsunuz? <a href="support.html">Destek</a> sayfasına göz atın.</span>
-      <span lang="en">Use Rempad only on your own computer and on private networks you trust. Having trouble? Visit <a href="support.html">Support</a>.</span>
-    </p>
+    <p class="note">Use Rempad only on your own computer and on private networks you trust. Having trouble? Visit <a href="support.html">Support</a>.</p>
   </section>
 </main>
 
-<!-- Tam Ekran Önizleme (Lightbox) -->
+<!-- Full-screen preview (Lightbox) -->
 <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true">
   <button type="button" class="lb-btn lb-close" id="lb-close" aria-label="Close">
     <svg width="20" height="20"><use href="#i-close"/></svg>
@@ -559,10 +531,11 @@
   <div class="footer-inner">
     <span>© 2026 Rexiox</span>
     <nav class="footer-links">
-      <a href="#promo-video"><span lang="tr">Tanıtım Videosu</span><span lang="en">Promo Video</span></a>
-      <a href="privacy-policy.html"><span lang="tr">Gizlilik Politikası</span><span lang="en">Privacy Policy</span></a>
-      <a href="terms-of-use.html"><span lang="tr">Kullanım Koşulları</span><span lang="en">Terms of Use</span></a>
-      <a href="support.html"><span lang="tr">Destek</span><span lang="en">Support</span></a>
+      <a href="#ipad-video">iPad Video</a>
+      <a href="#promo-video">Promo Video</a>
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="terms-of-use.html">Terms of Use</a>
+      <a href="support.html">Support</a>
       <a href="mailto:contact.rexiox@gmail.com">contact.rexiox@gmail.com</a>
     </nav>
   </div>
@@ -570,17 +543,6 @@
 
 <script>
 (function () {
-  var body = document.body;
-  function setLang(l) {
-    body.setAttribute("data-lang", l);
-    document.documentElement.lang = l;
-    document.querySelectorAll("[data-set-lang]").forEach(function (b) {
-      b.setAttribute("aria-pressed", String(b.getAttribute("data-set-lang") === l));
-    });
-    updatePrimary();
-    try { localStorage.setItem("rempad-lang", l); } catch (e) {}
-  }
-
   var ua = navigator.userAgent || "", plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
   var isMobile = /iPhone|iPad|iPod|Android/i.test(ua) || (/Mac/.test(plat) && navigator.maxTouchPoints > 1);
   var os = isMobile ? null : /Win/i.test(plat + ua) ? "win" : /Mac/i.test(plat + ua) ? "mac" : null;
@@ -588,13 +550,6 @@
 
   if (os === "win") pick = document.querySelector('[data-arch="exe"]');
   if (os === "mac") pick = document.querySelector('[data-arch="arm64"]');
-
-  function updatePrimary() {
-    if (!pick) return;
-    var en = body.getAttribute("data-lang") === "en";
-    var name = pick.querySelector(".pkg-name").textContent;
-    document.getElementById("primary-label").textContent = (en ? "Download for " : "İndir · ") + name;
-  }
 
   function applyPick() {
     if (!pick) return;
@@ -604,8 +559,8 @@
       c.querySelector(".badge").hidden = !on;
     });
     document.getElementById("primary-btn").href = pick.querySelector("a.btn").getAttribute("href");
+    document.getElementById("primary-label").textContent = "Download for " + pick.querySelector(".pkg-name").textContent;
     document.getElementById("primary").hidden = false;
-    updatePrimary();
   }
 
   if (os === "mac" && navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
@@ -614,11 +569,7 @@
     }).catch(function () {});
   }
 
-  document.querySelectorAll("[data-set-lang]").forEach(function (b) {
-    b.addEventListener("click", function () { setLang(b.getAttribute("data-set-lang")); });
-  });
-
-  // Gallery navigation & Lightbox (Video + Images)
+  // Gallery navigation & Lightbox (videos + images)
   var track = document.getElementById("gallery-track");
   var mockups = Array.prototype.slice.call(document.querySelectorAll(".phone-mockup"));
   var mediaItems = mockups.map(function (m) {
@@ -706,27 +657,26 @@
     if (e.key === "ArrowRight") showLightbox(currentIdx + 1, openerEl);
   });
 
-  // `#promo-video` veya `#video` hash linki ile tanıtım videosunu doğrudan aç
+  // Open a video directly via hash: #ipad-video, #promo-video or #video
+  var videoHashes = {
+    "#ipad-video": ["ipad-video", "ipad-video-card"],
+    "#promo-video": ["promo-video", "promo-video-card"],
+    "#video": ["promo-video", "promo-video-card"]
+  };
   function handleVideoHash() {
-    var h = (window.location.hash || "").toLowerCase();
-    if (h === "#promo-video" || h === "#video") {
-      var promoItem = document.getElementById("promo-video");
-      var promoCard = document.getElementById("promo-video-card");
-      if (promoItem) {
-        promoItem.scrollIntoView({ behavior: "smooth", block: "center", inline: "start" });
-      }
-      setTimeout(function () {
-        showLightbox(0, promoCard);
-      }, 220);
-    }
+    var target = videoHashes[(window.location.hash || "").toLowerCase()];
+    if (!target) return;
+    var item = document.getElementById(target[0]);
+    var card = document.getElementById(target[1]);
+    if (item) item.scrollIntoView({ behavior: "smooth", block: "center", inline: "start" });
+    setTimeout(function () {
+      showLightbox(mockups.indexOf(card), card);
+    }, 220);
   }
 
   window.addEventListener("hashchange", handleVideoHash);
 
-  var saved = null;
-  try { saved = localStorage.getItem("rempad-lang"); } catch (e) {}
   applyPick();
-  setLang(saved || (/^tr\b/i.test(navigator.language || "") ? "tr" : "en"));
   handleVideoHash();
 })();
 </script>
