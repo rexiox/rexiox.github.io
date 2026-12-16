@@ -3,48 +3,52 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Tunra Privacy Policy explaining on-device AI processing and data handled by Firebase, Google AdMob, and RevenueCat.">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Local models process chats on your device. With Remote Models, your requests go to the server you choose. Web search, voice services and optional reports can also share data. The sections below explain what each service receives.">
   <title>Privacy Policy | Tunra</title>
   <style>
-    :root { color-scheme: light; --ink:#172033; --muted:#596579; --line:#e4e8ef; --accent:#315efb; --panel:#f5f7fb; }
+    :root { color-scheme:dark; background:#000; color:#f5f5f7; }
     * { box-sizing:border-box; }
-    body { margin:0; background:#f7f8fc; color:var(--ink); font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
-    main { max-width:900px; margin:40px auto; padding:44px 52px; background:#fff; border:1px solid var(--line); border-radius:20px; box-shadow:0 12px 40px rgba(20,32,60,.06); }
-    h1 { margin:0 0 8px; font-size:2.15rem; line-height:1.2; letter-spacing:-.04em; }
-    h2 { margin:34px 0 10px; font-size:1.25rem; line-height:1.35; letter-spacing:-.02em; }
-    h3 { margin:20px 0 6px; font-size:1.02rem; }
-    p, li { color:#344054; }
-    a { color:var(--accent); overflow-wrap:anywhere; }
-    .meta { color:var(--muted); font-size:.92rem; margin:0 0 26px; }
-    .lead { padding:18px 20px; border:1px solid #dce5ff; background:#f3f6ff; border-radius:14px; }
-    .lead strong { color:#173db7; }
-    .note { padding:16px 18px; background:var(--panel); border-radius:12px; color:#344054; }
-    ul { padding-left:24px; }
-    li { margin:7px 0; }
-    .placeholder { color:#9b341f; font-weight:650; }
-    footer { margin-top:42px; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); font-size:.9rem; }
-    @media(max-width:640px) { main { margin:0; padding:28px 20px; border:0; border-radius:0; } h1 {font-size:1.8rem;} }
+    body { margin:0; font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; overflow-wrap:anywhere; }
+    main { max-width:800px; margin:auto; padding:clamp(28px,6vw,64px) clamp(20px,5vw,48px) 64px; }
+    header { display:flex; align-items:center; gap:10px; margin-bottom:24px; font-weight:600; }
+    .mark { display:flex; align-items:center; justify-content:center; gap:4px; width:30px; height:30px; border-radius:50%; background:linear-gradient(#fff,#deddda); }
+    .mark::before,.mark::after { content:""; width:4px; height:8px; border-radius:4px; background:#1c1c1e; transform:rotate(4deg); }
+    h1,h2,h3 { text-wrap:balance; line-height:1.2; }
+    h1 { font-size:clamp(2rem,6vw,3rem); letter-spacing:-.045em; margin:0; }
+    h2 { font-size:1.38rem; letter-spacing:-.025em; margin:32px 0 12px; padding-top:28px; border-top:1px solid #2c2c2e; }
+    h3 { font-size:1.1rem; margin:26px 0 8px; letter-spacing:-.012em; }
+    p,ul { color:#ceced3; margin:10px 0; }
+    ul { padding-left:1.25em; }
+    li { margin:8px 0; padding-left:4px; }
+    li::marker { color:#98989f; }
+    strong { font-weight:600; color:#f5f5f7; }
+    a { color:#69b5ff; text-underline-offset:3px; }
+    .meta { color:#a5a5ad; font-size:.86rem; margin:10px 0 24px; }
+    .lead { padding:20px; border-radius:20px; background:#1c1c1e; color:#dedee3; }
+    .lead strong { display:block; margin-bottom:6px; font-size:1.08rem; letter-spacing:-.015em; }
+    .lead + h2 { border:0; padding-top:0; }
+    @media print { :root,.lead { background:white; } * { color:black !important; } main { padding:0; } }
   </style>
 </head>
 <body>
 <main>
+  <header><span class="mark" aria-hidden="true"></span>Tunra</header>
   <h1>Privacy Policy</h1>
-  <p class="meta"><strong>Tunra</strong> · Effective date: 6 December 2026 · Last updated: 6 December 2026</p>
-
+  <p class="meta">Effective date: 6 December 2026 · Last updated: 16 December 2026</p>
   <div class="lead">
-    <strong>Your AI conversations stay on your device.</strong>
-    Tunra does not operate its own backend to receive, process, or store your prompts, conversations, generated answers, or locally imported model files. Supported AI models run on your device. However, Tunra integrates third-party services for analytics, crash reporting, advertising, and purchases. Those services may collect or receive limited technical, usage, advertising, and transaction-related information as described below.
+    <strong>Where your conversations go</strong>
+    Local models process chats on your device. With Remote Models, your requests go to the server you choose. Web search, voice services and optional reports can also share data. The sections below explain what each service receives.
   </div>
 
   <h2>1. Who We Are</h2>
-  <p>Tunra ("Tunra", "we", "us", or "our") is an application that helps you download, import, manage, and run compatible third-party AI models locally on your device.</p>
-  <p><strong>Data controller / developer:</strong> <span class="placeholder">Rexiox</span><br>
-     <strong>Privacy contact:</strong> <span class="placeholder">contact.rexiox@gmail.com</span><br>
-  <p>Complete the contact details above before publishing this policy. If you are established in Türkiye, identify the correct data controller and provide contact information suitable for data-subject requests.</p>
+  <p>Tunra ("Tunra", "we", "us", or "our") is an application that helps you download, import, manage, and run compatible third-party AI models on your device or use models on a server you select.</p>
+  <p><strong>Data controller / developer:</strong> <span class="contact">Rexiox</span><br>
+     <strong>Privacy contact:</strong> <a href="mailto:contact.rexiox@gmail.com">contact.rexiox@gmail.com</a></p>
 
   <h2>2. How Tunra Handles AI Content</h2>
   <h3>2.1 On-device conversations</h3>
-  <p>Prompts you enter, conversations you create, and responses generated by a model running locally are processed on your device. Tunra does not send this AI conversation content to a Tunra-operated backend or use it to train a model on our servers.</p>
+  <p>Prompts you enter, conversations you create, and responses generated by a model running locally are processed on your device. Outside voluntary reports, Tunra does not send this AI conversation content to a Tunra-operated backend or use it to train a model on our servers.</p>
   <p>Conversation history, preferences, and other app content may be stored in the app's local storage on your device. You can delete conversations or other supported local content using the controls provided in the app. Uninstalling the app may remove locally stored app data, subject to your device's operating-system backup and restore settings.</p>
 
   <h3>2.2 Model catalogue, downloads, and user-provided sources</h3>
@@ -61,6 +65,17 @@
   <p>When you use voice features, your device may use an operating-system speech recognition or text-to-speech service. Whether speech recognition or speech synthesis is processed entirely on-device or by a third-party service depends on your device, operating-system settings, language pack, and selected speech provider. If a selected speech service processes audio remotely, audio or related speech data may be transmitted to that provider under its own privacy terms. Do not assume voice processing is offline unless your device and selected speech service confirm on-device processing.</p>
   <p>Tunra does not intentionally upload voice recordings to a Tunra-operated backend. Review your device's speech-service settings and permissions for details about the speech provider.</p>
 
+  <h3>2.4 Remote Models</h3>
+  <p>In Remote Models, you can connect to a compatible server running software such as Ollama, LM Studio or llama-server. When you use a remote model, Tunra sends your prompt, relevant chat history and attachments directly to the selected server. The server sends its response back to your device. Tunra does not relay this exchange.</p>
+  <ul>
+    <li>The operator of the server you choose may process or retain the data under their own policies. Model requests may include profile information, memories, project context, web results and scheduled prompts.</li>
+    <li>Tunra requires HTTPS. Check the destination and who operates it before granting permission. Testing contacts the server with your optional API key. Removing the server revokes permission for future connections but cannot recall data already sent.</li>
+    <li>The address, name, and model list of each server are stored in the app's local storage. An API key you enter is stored in the device's secure storage (Android Keystore or iOS Keychain) and is not included in Tunra's backup files.</li>
+    <li>Pictures you send to a remote model are reduced in size on your device before they are sent.</li>
+    <li>Device tools such as alarms, reminders, and the calendar still run on your phone.</li>
+  </ul>
+  <p>Saved servers may be contacted to refresh the list of models. Chat content is sent only when using a remote model.</p>
+
   <h2>3. Information Processed by Third-Party Services</h2>
   <p>Tunra integrates the following services. These services operate separately from Tunra's local AI inference functionality and may process information on their own systems. The precise data processed can depend on SDK versions, platform, configuration, consent choices, and the features you use.</p>
 
@@ -73,7 +88,7 @@
     <li>Approximate location inferred from network information; and</li>
     <li>Purchase-related or other events if those events are enabled and logged.</li>
   </ul>
-  <p>We do not intentionally include prompts, conversation text, generated answers, imported documents, model files, or audio recordings in Analytics events. Developers must ensure that custom events and parameters do not contain such content.</p>
+  <p>We do not intentionally include prompts, conversation text, generated answers, imported documents, model files, or audio recordings in Analytics events.</p>
   <p>More information: <a href="https://firebase.google.com/support/privacy">Firebase Privacy and Security</a> and <a href="https://support.google.com/firebase/answer/6318039">Firebase data collection</a>.</p>
 
   <h3>3.2 Firebase Crashlytics</h3>
@@ -90,15 +105,23 @@
   <p>Payment card details are handled by the relevant app store/payment provider, not by Tunra through the RevenueCat SDK. We do not receive your full payment card number through RevenueCat. If you contact us or add optional customer attributes, any information you provide may also be processed for that purpose.</p>
   <p>More information: <a href="https://www.revenuecat.com/privacy/">RevenueCat Privacy Policy</a> and <a href="https://www.revenuecat.com/docs/">RevenueCat documentation</a>.</p>
 
-  <h2>4. Information We Do Not Intentionally Collect Through Tunra's Own Backend</h2>
-  <p>Tunra does not operate an account system or its own backend for AI inference, and does not intentionally receive or store your prompts, chat history, generated responses, local model files, or locally selected documents on Tunra servers.</p>
+  <h3>3.5 Web search</h3>
+  <p>When using web search, search queries derived from your request and network information such as your IP address may reach external search providers and sites. Avoid sharing sensitive details in search requests.</p>
+  <h3>3.6 Optional content reports</h3>
+    <p>When you tap Send report, Firebase App Check verifies the app and Firebase Authentication supplies an anonymous user ID. Tunra uses Cloud Firestore to receive your category, content type, platform, time, optional note and a hashed message identifier linked to that ID. We use these records to investigate unsafe output, improve filters and limit duplicate or excessive submissions. Reports from the same anonymous ID can be linked.</p>
+    <p>No image, attachment, prompt or conversation history is included automatically. You can choose to include the displayed reply excerpt (up to 2,000 characters). Avoid personal details. Deleting a chat does not delete a submitted report. Reports are kept for review and abuse prevention. Contact contact.rexiox@gmail.com about deletion with the approximate submission time and category.</p>
+
+  <h2>4. What Tunra receives</h2>
+  <p>Except for content you choose to report, Tunra does not receive or store your prompts, chat history, generated responses, local model files, or locally selected documents on Tunra servers.</p>
   <p>This statement does not mean that no information leaves your device: the third-party SDKs described in Section 3, app-store purchase systems, model download providers, and any speech service you choose may communicate with their own services.</p>
 
   <h2>5. Permissions</h2>
   <ul>
     <li><strong>Microphone:</strong> Used when you choose a voice-input feature. Audio handling depends on the speech recognition service and device configuration described in Section 2.3.</li>
     <li><strong>Files / photos / media:</strong> Used when you choose to import a local model or select a file. Access is limited to the relevant user-selected content and operating-system permissions.</li>
-    <li><strong>Camera:</strong> Only applicable if a camera-based feature is available and you choose to use it. Describe the actual feature and processing path here before enabling camera permission.</li>
+    <li><strong>Camera:</strong> Used when you take a photo for a chat. If you send the photo to a remote model, the selected server receives it.</li>
+    <li><strong>Calendar:</strong> Used when you ask Tunra to add an event.</li>
+    <li><strong>Local network:</strong> Used to reach a model server on your local network when you choose one.</li>
     <li><strong>Network access:</strong> Used for model downloads, third-party SDK functions, advertisements, and purchase validation. Local AI inference itself can work without a network connection once the model and any required local components are available.</li>
   </ul>
 
@@ -127,10 +150,10 @@
     <li>You can manage or request information about purchases through the relevant app store and, where applicable, RevenueCat-supported processes.</li>
     <li>Depending on your location, you may have rights to request access, correction, deletion, restriction, objection, or portability, and to lodge a complaint with a supervisory authority.</li>
   </ul>
-  <p>For privacy requests, contact <span class="placeholder">contact.rexiox@gmail.com</span>. We may need to verify your request before responding. If you are in Türkiye, you may exercise the rights available under Article 11 of Law No. 6698 through the legally applicable application procedure.</p>
+  <p>For privacy requests, contact <a href="mailto:contact.rexiox@gmail.com">contact.rexiox@gmail.com</a>. We may need to verify your request before responding. If you are in Türkiye, you may exercise the rights available under Article 11 of Law No. 6698 through the legally applicable application procedure.</p>
 
   <h2>10. Children's Privacy</h2>
-  <p>Tunra is not designed to knowingly collect personal information directly from children. The app may provide access to third-party AI models and advertisements, which may have their own age restrictions and content characteristics. The developer must set and enforce an appropriate target audience and age rating for each distribution platform. If you believe a child has provided personal information to us, contact us using the details in Section 1.</p>
+  <p>Tunra is not designed to knowingly collect personal information directly from children. The app may provide access to third-party AI models and advertisements, which may have their own age restrictions and content characteristics. If you believe a child has provided personal information to us, contact us using the details in Section 1.</p>
 
   <h2>11. Security</h2>
   <p>We use reasonable measures appropriate to the app's design. Local AI content is stored in the app's local storage; the security of that storage also depends on your device, operating system, device lock, backups, and any encryption features implemented by the app. Data sent to third-party services is handled under those providers' security practices. No method of storage or transmission is completely secure.</p>
@@ -139,11 +162,7 @@
   <p>We may update this Privacy Policy when the app, its SDKs, its data practices, or applicable legal requirements change. We will update the effective date above and provide additional notice in the app or through the relevant store where appropriate.</p>
 
   <h2>13. Contact</h2>
-  <p>For questions or privacy requests, contact: <span class="placeholder">contact.rexiox@gmail.com</span>.</p>
-
-  <footer>
-    <p><strong>Publisher checklist:</strong> Replace every bracketed placeholder. Confirm SDK versions and configuration, custom Analytics events, Crashlytics custom keys/logs, AdMob consent and ad-personalization settings, RevenueCat identity/customer attributes, voice-service behavior, and model download sources before publication. The policy must describe the shipped app, not intended or planned behavior.</p>
-  </footer>
+  <p>For questions or privacy requests, contact: <a href="mailto:contact.rexiox@gmail.com">contact.rexiox@gmail.com</a>.</p>
 </main>
 </body>
 </html>

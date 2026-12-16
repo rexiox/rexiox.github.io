@@ -1,33 +1,54 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Usage Disclaimer - Tunra AI</title>
-    <style>
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #1f2937; padding: 24px; max-width: 800px; margin: 0 auto; background-color: #ffffff; }
-        h1 { color: #111827; font-size: 26px; border-bottom: 2px solid #e5e7eb; padding-bottom: 12px; margin-bottom: 16px; }
-        h2 { color: #1f2937; font-size: 19px; margin-top: 24px; margin-bottom: 8px; font-weight: 600; }
-        p, li { font-size: 15px; color: #374151; margin-bottom: 12px; }
-        ul { padding-left: 20px; margin-bottom: 16px; }
-        .box { background-color: #f3f4f6; border-left: 4px solid #6b7280; padding: 14px; margin: 16px 0; font-size: 14.5px; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="AI responses can sound convincing even when they contain mistakes, outdated information or invented sources.">
+  <title>AI Usage Disclaimer | Tunra</title>
+  <style>
+    :root { color-scheme:dark; background:#000; color:#f5f5f7; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; overflow-wrap:anywhere; }
+    main { max-width:800px; margin:auto; padding:clamp(28px,6vw,64px) clamp(20px,5vw,48px) 64px; }
+    header { display:flex; align-items:center; gap:10px; margin-bottom:24px; font-weight:600; }
+    .mark { display:flex; align-items:center; justify-content:center; gap:4px; width:30px; height:30px; border-radius:50%; background:linear-gradient(#fff,#deddda); }
+    .mark::before,.mark::after { content:""; width:4px; height:8px; border-radius:4px; background:#1c1c1e; transform:rotate(4deg); }
+    h1,h2,h3 { text-wrap:balance; line-height:1.2; }
+    h1 { font-size:clamp(2rem,6vw,3rem); letter-spacing:-.045em; margin:0; }
+    h2 { font-size:1.38rem; letter-spacing:-.025em; margin:32px 0 12px; padding-top:28px; border-top:1px solid #2c2c2e; }
+    h3 { font-size:1.1rem; margin:26px 0 8px; letter-spacing:-.012em; }
+    p,ul { color:#ceced3; margin:10px 0; }
+    ul { padding-left:1.25em; }
+    li { margin:8px 0; padding-left:4px; }
+    li::marker { color:#98989f; }
+    strong { font-weight:600; color:#f5f5f7; }
+    a { color:#69b5ff; text-underline-offset:3px; }
+    .meta { color:#a5a5ad; font-size:.86rem; margin:10px 0 24px; }
+    .lead { padding:20px; border-radius:20px; background:#1c1c1e; color:#dedee3; }
+    .lead strong { display:block; margin-bottom:6px; font-size:1.08rem; letter-spacing:-.015em; }
+    .lead + h2 { border:0; padding-top:0; }
+    @media print { :root,.lead { background:white; } * { color:black !important; } main { padding:0; } }
+  </style>
 </head>
 <body>
-    <h1>AI Usage Disclaimer</h1>
-    <p><strong>Effective Date:</strong> December 2026</p>
+<main>
+  <header><span class="mark" aria-hidden="true"></span>Tunra</header>
+  <h1>AI Usage Disclaimer</h1>
+  <p class="meta">Effective date: December 2026 · Last updated: 16 December 2026</p>
+  <div class="lead">
+    <strong>Check important answers.</strong>
+    AI responses can sound convincing even when they contain mistakes, outdated information or invented sources.
+  </div>
 
-    <div class="box">
-        <strong>Open-Source Model Disclaimer:</strong> Tunra AI is a local execution tool. The application allows you to download and use open-source models voluntarily and with your own consent. Tunra AI does not own, control, or take responsibility for third-party open-source models or their generated outputs.
-    </div>
+  <h2>1. How responses are generated</h2>
+  <p>Local models generate responses on your device. If you choose a model in Remote Models, the server you connect to generates the response. Tunra does not own or control third-party models or their outputs.</p>
 
-    <h2>1. Algorithmic On-Device Generation</h2>
-    <p>All artificial intelligence responses generated in Tunra AI are computed algorithmically on your device using open-source model weights. Model outputs are probabilistic predictions and may contain inaccuracies, hallucinations, or obsolete information.</p>
+  <h2>2. Professional advice</h2>
+  <p>A model can write in the style of a specialist. Its responses are for general information, education and creative use. They do not constitute a medical diagnosis, legal representation or regulated financial advice.</p>
 
-    <h2>2. Medical, Legal, and Specialized Contexts</h2>
-    <p>Specialized AI personas (such as Doctor, Lawyer, Economist, or Engineer) are intended solely for general creative and educational exploration. They DO NOT provide certified medical diagnosis, professional legal representation, or regulated financial advice. Never disregard professional medical or legal counsel based on AI outputs.</p>
-
-    <h2>3. Verification Responsibility</h2>
-    <p>Users are solely responsible for independently verifying all generated information before relying on it for critical decisions, publication, or official submission.</p>
+  <h2>3. Before you rely on an answer</h2>
+  <p>You are responsible for checking claims and sources before publishing an answer, submitting it in an official document or using it to make a decision. Consult a qualified professional for advice specific to your circumstances.</p>
+</main>
 </body>
 </html>

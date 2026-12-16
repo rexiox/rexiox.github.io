@@ -1,34 +1,61 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Content Safety Policy - Tunra AI</title>
-    <style>
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #1f2937; padding: 24px; max-width: 800px; margin: 0 auto; background-color: #ffffff; }
-        h1 { color: #111827; font-size: 26px; border-bottom: 2px solid #e5e7eb; padding-bottom: 12px; margin-bottom: 16px; }
-        h2 { color: #1f2937; font-size: 19px; margin-top: 24px; margin-bottom: 8px; font-weight: 600; }
-        p, li { font-size: 15px; color: #374151; margin-bottom: 12px; }
-        ul { padding-left: 20px; margin-bottom: 16px; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="These rules apply whether you run a model on your device or connect to a server through Remote Models.">
+  <title>Content Safety Policy | Tunra</title>
+  <style>
+    :root { color-scheme:dark; background:#000; color:#f5f5f7; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; overflow-wrap:anywhere; }
+    main { max-width:800px; margin:auto; padding:clamp(28px,6vw,64px) clamp(20px,5vw,48px) 64px; }
+    header { display:flex; align-items:center; gap:10px; margin-bottom:24px; font-weight:600; }
+    .mark { display:flex; align-items:center; justify-content:center; gap:4px; width:30px; height:30px; border-radius:50%; background:linear-gradient(#fff,#deddda); }
+    .mark::before,.mark::after { content:""; width:4px; height:8px; border-radius:4px; background:#1c1c1e; transform:rotate(4deg); }
+    h1,h2,h3 { text-wrap:balance; line-height:1.2; }
+    h1 { font-size:clamp(2rem,6vw,3rem); letter-spacing:-.045em; margin:0; }
+    h2 { font-size:1.38rem; letter-spacing:-.025em; margin:32px 0 12px; padding-top:28px; border-top:1px solid #2c2c2e; }
+    h3 { font-size:1.1rem; margin:26px 0 8px; letter-spacing:-.012em; }
+    p,ul { color:#ceced3; margin:10px 0; }
+    ul { padding-left:1.25em; }
+    li { margin:8px 0; padding-left:4px; }
+    li::marker { color:#98989f; }
+    strong { font-weight:600; color:#f5f5f7; }
+    a { color:#69b5ff; text-underline-offset:3px; }
+    .meta { color:#a5a5ad; font-size:.86rem; margin:10px 0 24px; }
+    .lead { padding:20px; border-radius:20px; background:#1c1c1e; color:#dedee3; }
+    .lead strong { display:block; margin-bottom:6px; font-size:1.08rem; letter-spacing:-.015em; }
+    .lead + h2 { border:0; padding-top:0; }
+    @media print { :root,.lead { background:white; } * { color:black !important; } main { padding:0; } }
+  </style>
 </head>
 <body>
-    <h1>Content Safety Policy</h1>
-    <p><strong>Effective Date:</strong> December 2026</p>
+<main>
+  <header><span class="mark" aria-hidden="true"></span>Tunra</header>
+  <h1>Content Safety Policy</h1>
+  <p class="meta">Effective date: December 2026 · Last updated: 16 December 2026</p>
+  <div class="lead">
+    <strong>Content safety applies to every model.</strong>
+    These rules apply whether you run a model on your device or connect to a server through Remote Models.
+  </div>
 
-    <h2>1. Prohibited Content Categories</h2>
-    <p>To comply with Google Play Policy and Apple App Store Review Guidelines, Tunra AI incorporates on-device safety filtering that automatically blocks inputs and outputs violating safety boundaries, including:</p>
-    <ul>
-        <li>Hate speech, discrimination, and targeted harassment.</li>
-        <li>Sexually explicit content and pornography.</li>
-        <li>Active promotion or facilitation of illegal gambling.</li>
-        <li>Violence, self-harm, or dangerous activities.</li>
-    </ul>
+  <h2>1. Prohibited content</h2>
+  <p>Do not use Tunra to generate or distribute the following content.</p>
+  <ul>
+    <li>Hate speech, discrimination or targeted harassment.</li>
+    <li>Sexually explicit content or pornography.</li>
+    <li>Promotion or facilitation of illegal gambling.</li>
+    <li>Content that encourages violence, self-harm or dangerous activities.</li>
+  </ul>
 
-    <h2>2. Open-Source Model Responsibility</h2>
-    <p>The Application is a runtime tool that executes open-source models downloaded voluntarily by the user. While on-device filters enforce content safety rules, the Application owner is not liable for unfiltered outputs or behaviors inherent to third-party open-source models.</p>
+  <h2>2. Third-party models</h2>
+  <p>Third-party models vary in how they respond to requests. Tunra does not control their training or guarantee that every response will be safe. You are responsible for how you use and share generated content.</p>
 
-    <h2>3. On-Device Filtering Mechanism</h2>
-    <p>Safety filters operate entirely on-device through Unicode normalization, keyword detection, and regex pattern matching without transmitting user prompts to cloud servers.</p>
+  <h2>3. Safety checks and reporting</h2>
+  <p>Tunra checks content on your device. These checks can miss harmful material or flag a harmless request. When you use a remote model, your request also goes to the server you selected.</p>
+  <p>To report an unsafe response, choose a category and review the report before tapping <strong>Send report</strong>. Including a reply excerpt is optional. The <a href="https://rexiox.github.io/project/tunra/privacy-policy.html">Privacy Policy</a> explains what a report contains.</p>
+</main>
 </body>
 </html>
