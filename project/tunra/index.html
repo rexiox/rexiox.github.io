@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tunra — AI assistant that runs on your phone</title>
+<meta name="description" content="Tunra is an AI assistant that runs on your phone. Download a model, then chat, write, ask about your files and set reminders, even offline. Available on Google Play.">
+<link rel="canonical" href="https://rexiox.co/project/tunra/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f5f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0a12" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rexiox.co/project/tunra/">
+<meta property="og:title" content="Tunra — One assistant. Even offline.">
+<meta property="og:description" content="An AI assistant that runs on your phone. Chat, write, ask about your files and set reminders, even without a connection.">
+<meta property="og:image" content="https://rexiox.co/project/tunra/logo.png">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<style>
+  :root {
+    --bg: #f5f5f9; --card: #ffffff; --text: #1b1733; --muted: #625e78;
+    --line: #d6d4e2; --bubble: #ecebf5; --accent: #4a3fa6; --accent-hover: #3b318c; --on-accent: #ffffff;
+    --shadow: 0 2px 12px rgba(27,23,51,.07);
+    --m-top: #4b4869; --m-bottom: #1b1733; --m-eye: #f3f1ff;
+    --serif: "New York", "Iowan Old Style", Georgia, "Noto Serif", serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b0a12; --card: #16141f; --text: #f3f2f9; --muted: #a5a1ba;
+      --line: #322f43; --bubble: #262336; --accent: #cdc6f2; --accent-hover: #e2ddfa; --on-accent: #1b1733;
+      --shadow: none;
+      --m-top: #ffffff; --m-bottom: #cbc4f0; --m-eye: #2d2663;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text); overflow-x: clip;
+    font: 17px/1.47 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased; letter-spacing: -.01em;
+  }
+  h1, h2, h3 { text-wrap: balance; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  p a { text-decoration: underline; text-underline-offset: 2px; }
+  [hidden] { display: none !important; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  /* Top bar */
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    background: color-mix(in srgb, var(--bg) 78%, transparent);
+    backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
+  }
+  .topbar-inner {
+    max-width: 1080px; margin: 0 auto; padding: 0 16px; height: 52px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .brand { display: flex; align-items: center; gap: 8px; color: var(--text); font-weight: 600; font-size: 15px; }
+  .brand:hover { text-decoration: none; }
+  .brand img { width: 24px; height: 24px; border-radius: 6px; }
+  .topnav { display: flex; align-items: center; gap: 22px; font-size: 13px; }
+  .topnav a:not(.btn) { color: var(--muted); }
+  .topnav a:not(.btn):hover { color: var(--text); text-decoration: none; }
+  .btn {
+    display: inline-flex; align-items: center; background: var(--accent); color: var(--on-accent);
+    border-radius: 999px; padding: 6px 14px; font-weight: 500; white-space: nowrap; transition: background .15s ease;
+  }
+  .btn:hover { background: var(--accent-hover); text-decoration: none; }
+
+  main { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+  section[id] { scroll-margin-top: 64px; }
+
+  /* Hero */
+  .hero { text-align: center; padding: 48px 0 28px; }
+  .mascot { display: block; width: 148px; height: 148px; margin: 0 auto 14px; overflow: visible; }
+  .mascot .body { animation: float 6s ease-in-out infinite; }
+  .mascot .look { transition: transform .25s ease-out; }
+  .mascot .eye { fill: var(--m-eye); transform-box: fill-box; transform-origin: center; animation: blink 5.5s infinite; }
+  .mascot.thinking .body { animation-duration: 1.6s; }
+  @keyframes float { 50% { transform: translateY(-9px); } }
+  @keyframes blink { 0%, 94%, 100% { scale: 1 1; } 97% { scale: 1 .08; } }
+  .greeting { margin: 0 0 8px; font: italic 400 23px/1.3 var(--serif); color: var(--muted); }
+  .hero h1 { margin: 0; font-size: clamp(40px, 8vw, 64px); line-height: 1.06; letter-spacing: -.03em; font-weight: 700; }
+  .lead {
+    max-width: 620px; margin: 16px auto 0; color: var(--muted);
+    font-size: clamp(18px, 2.4vw, 21px); line-height: 1.4; text-wrap: pretty;
+  }
+
+  /* Chat + get the app */
+  .get { margin: 40px auto 0; max-width: 980px; display: grid; grid-template-columns: 1.45fr 1fr; gap: 16px; text-align: left; }
+  .panel {
+    background: var(--card); border-radius: 24px; box-shadow: var(--shadow); min-width: 0;
+    border: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
+    display: flex; flex-direction: column;
+  }
+  .chat-log {
+    height: 268px; overflow-y: auto; padding: 24px 24px 12px; display: flex; flex-direction: column; gap: 14px;
+    scrollbar-width: thin; scrollbar-color: var(--line) transparent;
+  }
+  .me, .bot { flex: none; margin: 0; font-size: 16px; overflow-wrap: break-word; }
+  .me { align-self: flex-end; max-width: 82%; background: var(--bubble); padding: 9px 15px; border-radius: 18px 18px 5px 18px; }
+  .bot { max-width: 94%; min-height: 1.47em; }
+  .bot.wait::after {
+    content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--accent);
+    animation: pulse .8s ease-in-out infinite alternate;
+  }
+  @keyframes pulse { from { opacity: .25; } }
+  .asks { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 24px 0; }
+  .asks button {
+    font: inherit; font-size: 14px; color: var(--text); background: none; cursor: pointer;
+    border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; transition: background .15s ease;
+  }
+  .asks button:hover { background: var(--bubble); }
+  .asks button[aria-disabled="true"] { opacity: .5; cursor: default; }
+  .chat-note { margin: auto 0 0; padding: 14px 24px 20px; font-size: 13px; color: var(--muted); }
+
+  .app { padding: 26px 24px 24px; gap: 14px; }
+  .app h2 { margin: 0; font-size: 24px; letter-spacing: -.02em; line-height: 1.2; }
+  .app .sub { margin: -8px 0 0; color: var(--muted); font-size: 15px; }
+  .store {
+    display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 18px;
+    background: #000; color: #fff; border-radius: 12px; border: 1px solid #6d6a7c; transition: box-shadow .15s ease;
+  }
+  a.store:hover { text-decoration: none; box-shadow: 0 6px 18px rgba(0,0,0,.2); }
+  .store svg { width: 26px; height: 26px; flex: none; }
+  .store span { display: flex; flex-direction: column; line-height: 1.15; }
+  .store small { font-size: 11px; }
+  .store b { font-size: 19px; font-weight: 600; letter-spacing: -.02em; }
+  .store.soon { background: transparent; color: var(--muted); border: 1px dashed var(--line); }
+  .qr { display: flex; align-items: center; gap: 14px; margin-top: auto; padding-top: 6px; font-size: 14px; color: var(--muted); }
+  .qr-box { flex: none; width: 104px; height: 104px; padding: 8px; border-radius: 14px; background: #fff; border: 1px solid var(--line); }
+  .qr-box img, .qr-box canvas { width: 100% !important; height: 100% !important; image-rendering: pixelated; }
+
+  /* Sections */
+  .section-title { text-align: center; font-size: clamp(28px, 4vw, 40px); line-height: 1.15; letter-spacing: -.025em; margin: 80px 0 8px; }
+  .section-sub { text-align: center; color: var(--muted); max-width: 620px; margin: 0 auto 32px; text-wrap: pretty; }
+
+  /* Screenshots */
+  .shots-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-top: 72px; }
+  .shots-head .section-title, .shots-head .section-sub { text-align: left; margin: 0; }
+  .shots-head .section-sub { margin-top: 6px; }
+  .gallery-nav { display: flex; gap: 8px; flex: none; }
+  .nav-circle {
+    width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line);
+    background: var(--card); color: var(--text); display: grid; place-items: center; cursor: pointer;
+  }
+  .nav-circle:hover { background: var(--bubble); }
+  .nav-circle svg { width: 18px; height: 18px; }
+  .shots-panel { --w: min(300px, 68vw); margin-inline: calc(50% - 50vw); }
+  .shots-track {
+    position: relative; display: flex; gap: 20px; overflow-x: auto;
+    padding: 28px calc(50% - var(--w) / 2) 72px; scroll-snap-type: x mandatory; scrollbar-width: none;
+  }
+  .shots-track::-webkit-scrollbar { display: none; }
+  .shot {
+    flex: 0 0 var(--w); aspect-ratio: 9 / 16; padding: 0; border: 0; border-radius: 28px; overflow: hidden;
+    background: #0a0a0c; cursor: zoom-in; scroll-snap-align: center; transform: scale(.9); opacity: .5;
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 12%, transparent);
+    transition: transform .4s cubic-bezier(.2,.8,.2,1), opacity .4s ease, box-shadow .4s ease;
+  }
+  .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .shot:hover { opacity: .8; }
+  .shot.active {
+    transform: none; opacity: 1;
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 12%, transparent), 0 20px 44px rgba(12,9,30,.26);
+  }
+  .shots-caption { position: relative; text-align: center; min-height: 58px; margin-top: -36px; }
+  .shots-caption strong { display: block; font-size: 21px; letter-spacing: -.015em; }
+  .shots-caption span { color: var(--muted); font-size: 15px; }
+  .shots-dots { display: flex; justify-content: center; margin-top: 10px; }
+  .shots-dots button { padding: 10px 4px; border: 0; background: none; cursor: pointer; }
+  .shots-dots button::before {
+    content: ""; display: block; width: 8px; height: 8px; border-radius: 999px;
+    background: var(--line); transition: width .25s ease, background .25s ease;
+  }
+  .shots-dots button[aria-current="true"]::before { width: 26px; background: var(--accent); }
+
+  /* Example prompts */
+  .prompts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px 28px; }
+  .prompts .me { display: inline-block; max-width: 100%; font-weight: 600; font-size: 17px; border-radius: 18px 18px 18px 5px; }
+  .prompts p:not(.me) { margin: 10px 0 0 2px; color: var(--muted); font-size: 15px; text-wrap: pretty; }
+
+  /* Where it runs */
+  .where { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .where .panel { padding: 26px 24px; }
+  .where h3 { margin: 0 0 14px; font-size: 21px; letter-spacing: -.02em; }
+  .where dl { margin: 0; }
+  .where dt { font-size: 13px; color: var(--muted); padding-top: 12px; border-top: 1px solid var(--line); }
+  .where dd { margin: 2px 0 12px; font-size: 16px; }
+  .where dd:last-child { margin-bottom: 0; }
+
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .steps .panel { padding: 24px; }
+  .num {
+    width: 30px; height: 30px; border-radius: 50%; background: var(--text); color: var(--bg);
+    display: grid; place-items: center; font-weight: 600; font-size: 15px; margin-bottom: 12px;
+  }
+  .steps h3 { margin: 0 0 4px; font-size: 18px; }
+  .steps p { margin: 0; color: var(--muted); font-size: 15px; }
+  .note { text-align: center; color: var(--muted); font-size: 14px; max-width: 660px; margin: 28px auto 0; text-wrap: pretty; }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed; inset: 0; z-index: 100; background: rgba(5,4,12,.9);
+    display: flex; align-items: center; justify-content: center; padding: 24px;
+    opacity: 0; visibility: hidden; transition: opacity .2s ease, visibility .2s;
+  }
+  .lightbox.open { opacity: 1; visibility: visible; }
+  .lightbox img { max-width: min(480px, 88vw); max-height: 84vh; border-radius: 28px; display: block; }
+  .lb-btn {
+    position: fixed; width: 44px; height: 44px; border-radius: 50%; z-index: 2;
+    border: 1px solid rgba(255,255,255,.25); background: rgba(28,26,40,.85); color: #fff;
+    display: grid; place-items: center; cursor: pointer;
+  }
+  .lb-btn:hover { background: #3a3650; }
+  .lb-btn:focus-visible { outline-color: #fff; }
+  .lb-close { top: 20px; right: 20px; }
+  .lb-prev { left: 20px; top: calc(50% - 22px); }
+  .lb-next { right: 20px; top: calc(50% - 22px); }
+  .lb-counter { position: fixed; bottom: 18px; left: 0; right: 0; text-align: center; color: #d9d6e8; font-size: 13px; }
+
+  footer { margin-top: 80px; border-top: 1px solid var(--line); }
+  .footer-inner {
+    max-width: 1080px; margin: 0 auto; padding: 20px 16px 40px; color: var(--muted); font-size: 13px;
+    display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between;
+  }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  .footer-inner a { color: var(--muted); }
+  .footer-inner a:hover { color: var(--text); }
+
+  @media (max-width: 860px) {
+    .get, .where, .steps { grid-template-columns: 1fr; }
+    .get .app { order: -1; }
+    .prompts { grid-template-columns: 1fr 1fr; }
+    .where, .steps { max-width: 560px; margin-inline: auto; }
+  }
+  @media (max-width: 700px) {
+    .topnav a:not(.btn), .qr, .gallery-nav { display: none; }
+    .shots-head .section-title, .shots-head .section-sub { text-align: center; }
+    .shots-head { justify-content: center; }
+    .shots-track { gap: 12px; }
+    .shot { border-radius: 22px; }
+  }
+  @media (max-width: 540px) {
+    .hero { padding-top: 32px; }
+    .mascot { width: 116px; height: 116px; }
+    .prompts { grid-template-columns: 1fr; gap: 28px; }
+    .chat-log { padding: 20px 18px 8px; height: 290px; }
+    .asks { padding: 12px 18px 0; }
+    .chat-note { padding: 14px 18px 18px; }
+    .lb-prev { left: 10px; } .lb-next { right: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" d="M16.37 12.62c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.77-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-2.99-.79-1.54.02-2.96.9-3.75 2.27-1.6 2.78-.41 6.89 1.15 9.14.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.78.74 2.99.72 1.24-.02 2.02-1.12 2.77-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.66ZM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.28Z"/></symbol>
+  <symbol id="i-play-store" viewBox="0 0 24 24">
+    <path fill="#00d7fe" d="M3.6 2.3c-.3.3-.4.7-.4 1.3v16.8c0 .6.1 1 .4 1.3l.1.1 9.4-9.4v-.2L3.7 2.2l-.1.1Z"/>
+    <path fill="#ffce00" d="m16.2 15.5-3.1-3.1v-.2l3.1-3.1.1.1 3.7 2.1c1.1.6 1.1 1.6 0 2.2l-3.7 2.1-.1-.1Z"/>
+    <path fill="#ff3a44" d="M16.3 15.4 13.1 12.3 3.6 21.7c.4.4.9.4 1.6.1l11.1-6.4"/>
+    <path fill="#00f076" d="M16.3 9.2 5.2 2.9c-.7-.4-1.2-.3-1.6.1l9.5 9.3 3.2-3.1Z"/>
+  </symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-chev-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-chev-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M18 6 6 18M6 6l12 12"/></symbol>
+</svg>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html"><img src="logo.png" alt=""> Tunra</a>
+    <nav class="topnav" aria-label="Page">
+      <a href="#gallery">Overview</a>
+      <a href="#ask">What to ask</a>
+      <a href="#where">Where it runs</a>
+      <a href="#how">How it works</a>
+      <a class="btn" href="https://play.google.com/store/apps/details?id=co.rexiox.tunra" target="_blank" rel="noopener">Get the app</a>
+    </nav>
+  </div>
+</div>
+
+<main>
+  <section class="hero">
+    <svg class="mascot" id="mascot" viewBox="98 100 312 340" aria-hidden="true">
+      <defs><linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--m-top)"/><stop offset="1" style="stop-color:var(--m-bottom)"/></linearGradient></defs>
+      <g class="body">
+        <path fill="url(#skin)" d="M256 115C334 115 395 180 395 259C395 340 330 402 252 402C225 401 200 399 178 406C160 411 148 421 137 426C131 428 126 423 129 417L144 386C148 376 145 364 139 354C122 329 112 302 112 272C112 185 176 115 256 115Z"/>
+        <g class="look" id="look">
+          <g transform="rotate(-24 243 219)"><rect class="eye" x="225" y="182" width="36" height="74" rx="18"/></g>
+          <g transform="rotate(-22 322 201)"><rect class="eye" x="305" y="166" width="34" height="70" rx="17"/></g>
+        </g>
+      </g>
+    </svg>
+    <p class="greeting"><span id="greeting">Hello</span>, I'm Tunra.</p>
+    <h1>One assistant.<br>Even offline.</h1>
+    <p class="lead">Tunra runs AI models on your phone. Chat, write, ask about your files and set reminders, with or without a connection.</p>
+
+    <div class="get">
+      <div class="panel">
+        <div class="chat-log" id="chat-log" role="log" aria-label="Questions about Tunra" tabindex="0">
+          <p class="me">What are you?</p>
+          <p class="bot">An AI assistant that lives on your phone. You download a model once, and after that I can answer without an internet connection. Pick a question below to find out more.</p>
+        </div>
+        <div class="asks" id="asks" hidden></div>
+        <p class="chat-note">Answers here are pre-written. In the app, the model you choose writes them.</p>
+      </div>
+
+      <div class="panel app" id="get-app">
+        <h2>Get the Tunra app</h2>
+        <p class="sub">Available now for Android.</p>
+        <a class="store" href="https://play.google.com/store/apps/details?id=co.rexiox.tunra" target="_blank" rel="noopener">
+          <svg aria-hidden="true"><use href="#i-play-store"/></svg><span><small>Get it on</small><b>Google Play</b></span>
+        </a>
+        <div class="store soon">
+          <svg aria-hidden="true"><use href="#i-apple"/></svg><span><small>Coming soon to the</small><b>App Store</b></span>
+        </div>
+        <div class="qr" id="qr" hidden>
+          <div class="qr-box" id="qr-box" role="img" aria-label="QR code that opens Tunra on Google Play"></div>
+          Scan with your Android phone to open Google Play.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="shots-head">
+      <div>
+        <h2 class="section-title">Take a closer look.</h2>
+        <p class="section-sub">Chats, models, projects and automations in one app.</p>
+      </div>
+      <div class="gallery-nav">
+        <button type="button" class="nav-circle" id="gal-prev" aria-label="Previous screenshot"><svg><use href="#i-chev-left"/></svg></button>
+        <button type="button" class="nav-circle" id="gal-next" aria-label="Next screenshot"><svg><use href="#i-chev-right"/></svg></button>
+      </div>
+    </div>
+    <div class="shots-panel">
+      <div class="shots-track" id="track">
+        <button type="button" class="shot" data-title="One assistant. Even offline." data-text="Chat, files, images, reminders and web search in one app." aria-label="Enlarge screenshot: One assistant. Even offline."><img src="assets/image/01.jpg" alt="Tunra screenshot: One assistant. Even offline." width="1080" height="1920" loading="lazy" decoding="async"></button>
+        <button type="button" class="shot" data-title="AI chat, fully offline" data-text="The model runs on your phone, so you can chat without a connection." aria-label="Enlarge screenshot: AI chat, fully offline"><img src="assets/image/02.jpg" alt="Tunra screenshot: AI chat, fully offline" width="1080" height="1920" loading="lazy" decoding="async"></button>
+        <button type="button" class="shot" data-title="Ask anything, get answers" data-text="Turn on web search for current topics, with sources to check." aria-label="Enlarge screenshot: Ask anything, get answers"><img src="assets/image/03.jpg" alt="Tunra screenshot: Ask anything, get answers" width="1080" height="1920" loading="lazy" decoding="async"></button>
+        <button type="button" class="shot" data-title="Just ask, Tunra does it" data-text="Set an alarm or check the weather from one message." aria-label="Enlarge screenshot: Just ask, Tunra does it"><img src="assets/image/04.jpg" alt="Tunra screenshot: Just ask, Tunra does it" width="1080" height="1920" loading="lazy" decoding="async"></button>
+        <button type="button" class="shot" data-title="Pick a model, download it" data-text="Starter kits, models, voices and characters in the Store." aria-label="Enlarge screenshot: Pick a model, download it"><img src="assets/image/05.jpg" alt="Tunra screenshot: Pick a model, download it" width="1080" height="1920" loading="lazy" decoding="async"></button>
+        <button type="button" class="shot" data-title="A project for every task" data-text="Keep chats, files and instructions together." aria-label="Enlarge screenshot: A project for every task"><img src="assets/image/06.jpg" alt="Tunra screenshot: A project for every task" width="1080" height="1920" loading="lazy" decoding="async"></button>
+        <button type="button" class="shot" data-title="Set it once, let it run" data-text="Schedule tasks that remind you or run on their own." aria-label="Enlarge screenshot: Set it once, let it run"><img src="assets/image/07.jpg" alt="Tunra screenshot: Set it once, let it run" width="1080" height="1920" loading="lazy" decoding="async"></button>
+        <button type="button" class="shot" data-title="Your server, in your pocket" data-text="Chat with a model running on your computer or server." aria-label="Enlarge screenshot: Your server, in your pocket"><img src="assets/image/08.jpg" alt="Tunra screenshot: Your server, in your pocket" width="1080" height="1920" loading="lazy" decoding="async"></button>
+      </div>
+    </div>
+    <div class="shots-caption"><strong id="shots-title"></strong><span id="shots-text"></span></div>
+    <div class="shots-dots" id="shots-dots"></div>
+  </section>
+
+  <section id="ask">
+    <h2 class="section-title">Things to ask Tunra.</h2>
+    <p class="section-sub">Type it or say it. Some features need a model that supports them.</p>
+    <div class="prompts">
+      <div><p class="me">Set an alarm for 7:30</p><p>Alarms, reminders and calendar events, straight from a message.</p></div>
+      <div><p class="me">Summarise this PDF</p><p>Attach PDF, TXT or Markdown files and ask questions about them.</p></div>
+      <div><p class="me">Draw a lighthouse in the rain</p><p>Turn a description into a picture with an image model.</p></div>
+      <div><p class="me">What's new from James Webb?</p><p>Switch on web search for current topics and check the linked sources.</p></div>
+      <div><p class="me">Every day at 9, plan my morning</p><p>Schedule a task once. It can remind you or run on its own.</p></div>
+      <div><p class="me">Read that back to me</p><p>Talk instead of typing, and listen to the answer.</p></div>
+    </div>
+  </section>
+
+  <section id="where">
+    <h2 class="section-title">You choose where the AI runs.</h2>
+    <p class="section-sub">Stay on the phone, look something up, or use a bigger model on a computer of your own.</p>
+    <div class="where">
+      <div class="panel"><h3>On your phone</h3><dl>
+        <dt>Who writes the answer</dt><dd>The model you downloaded</dd>
+        <dt>Where your message goes</dt><dd>It is processed on your phone</dd>
+        <dt>Connection</dt><dd>Not needed after the download</dd>
+      </dl></div>
+      <div class="panel"><h3>With web search</h3><dl>
+        <dt>Who writes the answer</dt><dd>Your model, using search results</dd>
+        <dt>Where your message goes</dt><dd>Search terms based on it reach search providers</dd>
+        <dt>Connection</dt><dd>Needed while searching</dd>
+      </dl></div>
+      <div class="panel"><h3>On your server</h3><dl>
+        <dt>Who writes the answer</dt><dd>A model on Ollama, LM Studio or <span style="white-space:nowrap">llama-server</span></dd>
+        <dt>Where your message goes</dt><dd>Directly to the server you selected</dd>
+        <dt>Connection</dt><dd>Needed to reach the server</dd>
+      </dl></div>
+    </div>
+    <p class="note">Voice features may use your device's speech service. The app also uses analytics, crash reporting and ads. The <a href="privacy-policy.html">Privacy Policy</a> explains what each one receives.</p>
+  </section>
+
+  <section id="how">
+    <h2 class="section-title">Ready in three steps.</h2>
+    <p class="section-sub">You need a connection for the first two.</p>
+    <div class="steps">
+      <div class="panel"><div class="num">1</div><h3>Install Tunra</h3><p>Get the app from Google Play and open it.</p></div>
+      <div class="panel"><div class="num">2</div><h3>Pick a model</h3><p>The Store recommends models for your device and shows their download size. You can also import your own GGUF file.</p></div>
+      <div class="panel"><div class="num">3</div><h3>Start asking</h3><p>Your model is on the phone now, so you can chat in airplane mode too.</p></div>
+    </div>
+    <p class="note">Speed and features depend on your phone and the model you choose. AI can make mistakes, so check important answers. Read the <a href="ai-disclaimer.html">AI Usage Disclaimer</a>.</p>
+  </section>
+</main>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer">
+  <button type="button" class="lb-btn lb-close" id="lb-close" aria-label="Close"><svg width="20" height="20"><use href="#i-close"/></svg></button>
+  <button type="button" class="lb-btn lb-prev" id="lb-prev" aria-label="Previous"><svg width="20" height="20"><use href="#i-chev-left"/></svg></button>
+  <img id="lb-img" alt="">
+  <button type="button" class="lb-btn lb-next" id="lb-next" aria-label="Next"><svg width="20" height="20"><use href="#i-chev-right"/></svg></button>
+  <div class="lb-counter" id="lb-counter"></div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <span>© 2026 <a href="https://rexiox.co/">Rexiox</a></span>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="https://play.google.com/store/apps/details?id=co.rexiox.tunra" target="_blank" rel="noopener">Google Play</a>
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="terms-of-service.html">Terms of Service</a>
+      <a href="content-policy.html">Content Safety</a>
+      <a href="ai-disclaimer.html">AI Disclaimer</a>
+      <a href="mailto:contact.rexiox@gmail.com">contact.rexiox@gmail.com</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var PLAY = "https://play.google.com/store/apps/details?id=co.rexiox.tunra";
+  var $ = function (id) { return document.getElementById(id); };
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // ---------- Greeting and mascot ----------
+  var hour = new Date().getHours();
+  $("greeting").textContent = hour >= 5 && hour < 12 ? "Good morning" : hour >= 12 && hour < 18 ? "Good afternoon" : "Good evening";
+  var mascot = $("mascot"), look = $("look");
+  if (!reduced && window.matchMedia("(hover: hover)").matches) {
+    window.addEventListener("pointermove", function (e) {
+      var r = mascot.getBoundingClientRect();
+      if (r.bottom < 0) return;
+      var dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+      var d = Math.hypot(dx, dy) || 1, k = Math.min(d / 300, 1) * 16;
+      look.style.transform = "translate(" + (dx / d * k).toFixed(1) + "px," + (dy / d * k).toFixed(1) + "px)";
+    }, { passive: true });
+  }
+
+  // ---------- Chat (pre-written answers) ----------
+  var QA = [
+    ["Do you work offline?", "Yes. Once a model is on your phone, chatting with it needs no connection. You do need one to download models, search the web or reach a model on your own server."],
+    ["Which models can I use?", "The Store has models in different sizes, from a few hundred megabytes to several gigabytes, and suggests ones for your device. You can also import your own GGUF file, or connect to Ollama, LM Studio or llama-server."],
+    ["Where do my chats go?", "With a model on your phone and web search off, your chats are processed on your phone. If you connect to a server, your messages go to that server. Web search sends search terms to search providers."],
+    ["Is there an iPhone app?", "Not yet. Tunra is on Google Play today, and the App Store version is coming soon."]
+  ];
+  var log = $("chat-log"), asks = $("asks"), busy = false;
+  function say(cls, text) {
+    var p = document.createElement("p");
+    p.className = cls; p.textContent = text;
+    log.appendChild(p); log.scrollTop = log.scrollHeight;
+    return p;
+  }
+  function setBusy(on) {
+    busy = on;
+    log.setAttribute("aria-busy", String(on));
+    mascot.classList.toggle("thinking", on);
+    Array.prototype.forEach.call(asks.children, function (b) { b.setAttribute("aria-disabled", String(on)); });
+  }
+  function ask(q, a) {
+    if (busy) return;
+    say("me", q);
+    if (reduced) { say("bot", a); return; }
+    setBusy(true);
+    var out = say("bot wait", ""), words = a.split(" "), i = 0;
+    setTimeout(function next() {
+      out.className = "bot";
+      out.textContent = words.slice(0, ++i).join(" ");
+      log.scrollTop = log.scrollHeight;
+      if (i < words.length) setTimeout(next, 38); else setBusy(false);
+    }, 650);
+  }
+  QA.forEach(function (qa) {
+    var b = document.createElement("button");
+    b.type = "button"; b.textContent = qa[0];
+    b.addEventListener("click", function () { ask(qa[0], qa[1]); });
+    asks.appendChild(b);
+  });
+  asks.hidden = false;
+
+  // ---------- Desktop: QR code to Google Play ----------
+  if (!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent) && window.matchMedia("(min-width: 701px)").matches) {
+    var s = document.createElement("script");
+    s.src = "https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";
+    s.async = true;
+    s.onload = function () {
+      try {
+        new QRCode($("qr-box"), { text: PLAY, width: 200, height: 200, colorDark: "#000000", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.M });
+        $("qr-box").removeAttribute("title");
+        $("qr").hidden = false;
+      } catch (e) {}
+    };
+    document.head.appendChild(s);
+  }
+
+  // ---------- Screenshots ----------
+  var track = $("track"), dots = $("shots-dots"), idx = 0;
+  var shots = Array.prototype.slice.call(track.querySelectorAll(".shot"));
+  function setActive(n) {
+    idx = n;
+    shots.forEach(function (s, i) { s.classList.toggle("active", i === n); });
+    Array.prototype.forEach.call(dots.children, function (d, i) { d.setAttribute("aria-current", String(i === n)); });
+    $("shots-title").textContent = shots[n].getAttribute("data-title");
+    $("shots-text").textContent = shots[n].getAttribute("data-text");
+  }
+  function goTo(n, how) {
+    n = (n + shots.length) % shots.length;
+    var s = shots[n];
+    track.scrollTo({ left: s.offsetLeft + s.offsetWidth / 2 - track.clientWidth / 2, behavior: how || (reduced ? "auto" : "smooth") });
+    if (how === "auto") setActive(n);
+  }
+  shots.forEach(function (s, i) {
+    var d = document.createElement("button");
+    d.type = "button";
+    d.setAttribute("aria-label", "Screenshot " + (i + 1) + ": " + s.getAttribute("data-title"));
+    d.addEventListener("click", function () { goTo(i); });
+    dots.appendChild(d);
+    s.addEventListener("click", function () { openBox(i); });
+  });
+  track.addEventListener("scroll", function () {
+    var mid = track.scrollLeft + track.clientWidth / 2, best = 0, dist = Infinity;
+    shots.forEach(function (s, i) {
+      var d = Math.abs(s.offsetLeft + s.offsetWidth / 2 - mid);
+      if (d < dist) { dist = d; best = i; }
+    });
+    if (best !== idx) setActive(best);
+  }, { passive: true });
+  $("gal-prev").addEventListener("click", function () { goTo(idx - 1); });
+  $("gal-next").addEventListener("click", function () { goTo(idx + 1); });
+  window.addEventListener("resize", function () { goTo(idx, "auto"); });
+  goTo(0, "auto");
+
+  // ---------- Lightbox ----------
+  var box = $("lightbox"), boxImg = $("lb-img"), boxIdx = 0;
+  function show(n) {
+    boxIdx = (n + shots.length) % shots.length;
+    var img = shots[boxIdx].querySelector("img");
+    boxImg.src = img.getAttribute("src"); boxImg.alt = img.alt;
+    $("lb-counter").textContent = (boxIdx + 1) + " / " + shots.length;
+    goTo(boxIdx, "auto");
+  }
+  function openBox(n) {
+    show(n);
+    box.classList.add("open");
+    document.body.style.overflow = "hidden";
+    $("lb-close").focus();
+  }
+  function closeBox() {
+    box.classList.remove("open");
+    document.body.style.overflow = "";
+    shots[boxIdx].focus({ preventScroll: true });
+  }
+  $("lb-close").addEventListener("click", closeBox);
+  $("lb-prev").addEventListener("click", function () { show(boxIdx - 1); });
+  $("lb-next").addEventListener("click", function () { show(boxIdx + 1); });
+  box.addEventListener("click", function (e) { if (e.target === box) closeBox(); });
+  document.addEventListener("keydown", function (e) {
+    if (!box.classList.contains("open")) return;
+    if (e.key === "Escape") closeBox();
+    if (e.key === "ArrowLeft") show(boxIdx - 1);
+    if (e.key === "ArrowRight") show(boxIdx + 1);
+    if (e.key === "Tab") {
+      var b = [$("lb-close"), $("lb-prev"), $("lb-next")], i = b.indexOf(document.activeElement);
+      e.preventDefault();
+      b[(i + (e.shiftKey ? 2 : 1)) % 3].focus();
+    }
+  });
+})();
+</script>
+</body>
+</html>
