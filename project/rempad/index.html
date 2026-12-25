@@ -18,7 +18,6 @@
     --btn: #1d1d1f; --btn-text: #ffffff; --shadow: 0 2px 12px rgba(0,0,0,.06);
     --bezel: #1d1d1f; --bezel-ring: #3a3a3c;
     --store-bg: #000000; --store-text: #ffffff; --store-ring: #a6a6a6;
-    --phone-w: clamp(220px, 26vw, 256px);
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -32,7 +31,7 @@
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
-    margin: 0; background: var(--bg); color: var(--text);
+    margin: 0; background: var(--bg); color: var(--text); overflow-x: clip;
     font: 17px/1.47 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, system-ui, sans-serif;
     -webkit-font-smoothing: antialiased; letter-spacing: -.01em;
   }
@@ -182,43 +181,60 @@
   .nav-circle:active { transform: scale(.94); }
   .nav-circle svg { width: 18px; height: 18px; }
 
-  .gallery-track {
-    display: flex; align-items: center; gap: 22px; overflow-x: auto; padding: 10px 4px 20px;
-    scroll-snap-type: x mandatory; scroll-behavior: smooth;
-    scrollbar-width: none; -ms-overflow-style: none;
+  /* Promo video */
+  .video-card {
+    position: relative; display: block; width: 100%; aspect-ratio: 2 / 1; padding: 0; border: 0;
+    border-radius: 28px; overflow: hidden; background: #000; cursor: pointer;
+    box-shadow: 0 16px 40px rgba(0,0,0,.16); scroll-margin-top: 80px;
   }
-  .gallery-track::-webkit-scrollbar { display: none; }
+  .video-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-  .phone-item { flex: 0 0 auto; width: var(--phone-w); scroll-snap-align: start; }
-  .phone-mockup {
-    position: relative; width: 100%; aspect-ratio: 9 / 19.5;
-    background: var(--bezel);
-    border-radius: 34px; padding: 4px;
-    box-shadow: 0 16px 36px rgba(0,0,0,.16), inset 0 0 0 1px var(--bezel-ring);
-    cursor: zoom-in;
-    transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease;
+  /* Screenshot showcase */
+  .shots { margin-top: 48px; }
+  .shots-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .seg { display: inline-flex; padding: 4px; border-radius: 999px; background: color-mix(in srgb, var(--text) 8%, transparent); }
+  .seg button {
+    border: 0; background: none; color: var(--muted); font: inherit; font-size: 15px; font-weight: 600;
+    padding: 7px 22px; border-radius: 999px; cursor: pointer; transition: background .2s ease, color .2s ease;
   }
-  .phone-mockup:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 22px 46px rgba(0,0,0,.22), inset 0 0 0 1.5px var(--accent);
+  .seg button[aria-selected="true"] { background: var(--card); color: var(--text); box-shadow: 0 1px 5px rgba(0,0,0,.14); }
+  .shots-panel { --w: min(300px, 68vw); margin-inline: calc(50% - 50vw); }
+  .shots-panel[data-group="tablet"] { --w: min(820px, 84vw); }
+  .shots-panel[hidden] { display: none; }
+  .shots-track {
+    position: relative; display: flex; gap: 20px; overflow-x: auto;
+    padding: 28px calc(50% - var(--w) / 2) 72px;
+    scroll-snap-type: x mandatory; scrollbar-width: none;
   }
-  .phone-screen {
-    width: 100%; height: 100%; border-radius: 30px; overflow: hidden;
-    background: #0a0a0c; position: relative;
+  .shots-track::-webkit-scrollbar { display: none; }
+  .shot {
+    flex: 0 0 var(--w); aspect-ratio: 9 / 16; padding: 0; border: 0; border-radius: 28px; overflow: hidden;
+    background: #0a0a0c; cursor: zoom-in; scroll-snap-align: center;
+    transform: scale(.9); opacity: .5;
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 12%, transparent);
+    transition: transform .4s cubic-bezier(.2,.8,.2,1), opacity .4s ease, box-shadow .4s ease;
   }
-  .phone-screen img,
-  .phone-screen video { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-  /* Wide promo video (1st video) */
-  .video-item { flex: 0 0 auto; width: clamp(300px, 64vw, 600px); scroll-snap-align: start; }
-  .video-item .phone-mockup { aspect-ratio: 16 / 10; border-radius: 26px; padding: 5px; cursor: pointer; }
-  .video-item .phone-screen { border-radius: 21px; background: #000; }
-  .video-item .phone-screen video { object-fit: contain; }
-
-  /* Phone-sized videos (2nd and 3rd videos) */
-  .phone-video-item .phone-mockup { cursor: pointer; }
-  .phone-video-item .phone-screen { background: #000; }
-  .phone-video-item .phone-screen video { object-fit: cover; }
+  .shots-panel[data-group="tablet"] .shot { aspect-ratio: 16 / 9; }
+  .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .shot:hover { opacity: .8; }
+  .shot.active {
+    transform: none; opacity: 1;
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 12%, transparent), 0 20px 44px rgba(0,0,0,.24);
+  }
+  .shot:focus-visible, .seg button:focus-visible, .video-card:focus-visible, .shots-dots button:focus-visible {
+    outline: 3px solid var(--accent); outline-offset: 3px;
+  }
+  .shots-caption { position: relative; text-align: center; min-height: 58px; margin-top: -36px; }
+  .shots-caption strong { display: block; font-size: 21px; letter-spacing: -.015em; }
+  .shots-caption span { color: var(--muted); font-size: 15px; }
+  .shots-dots { display: flex; justify-content: center; margin-top: 10px; }
+  .shots-dots button { padding: 10px 4px; border: 0; background: none; cursor: pointer; }
+  .shots-dots button::before {
+    content: ""; display: block; width: 8px; height: 8px; border-radius: 999px;
+    background: var(--line); transition: width .25s ease, background .25s ease;
+  }
+  .shots-dots button[aria-current="true"]::before { width: 26px; background: var(--accent); }
+  @media (prefers-reduced-motion: reduce) { .shot { transition: none; } }
 
   .video-overlay {
     position: absolute; inset: 0;
@@ -226,7 +242,7 @@
     display: flex; align-items: center; justify-content: center;
     transition: background .2s ease;
   }
-  .phone-mockup:hover .video-overlay {
+  .video-card:hover .video-overlay {
     background: linear-gradient(180deg, rgba(0,0,0,.25) 0%, rgba(0,0,0,.1) 50%, rgba(0,0,0,.55) 100%);
   }
   .play-pill {
@@ -238,7 +254,7 @@
     box-shadow: 0 8px 24px rgba(0,0,0,.35);
     transition: transform .2s ease, background .2s ease;
   }
-  .phone-mockup:hover .play-pill { transform: scale(1.08); background: var(--accent); border-color: transparent; }
+  .video-card:hover .play-pill { transform: scale(1.08); background: var(--accent); border-color: transparent; }
   .play-pill svg { width: 24px; height: 24px; margin-left: 2px; }
   .video-tag {
     position: absolute; top: 14px; left: 14px;
@@ -272,8 +288,8 @@
     box-shadow: 0 24px 80px rgba(0,0,0,.7); border: 2px solid rgba(255,255,255,.15);
     display: block; background: #000;
   }
-  .lightbox video { max-width: min(1100px, 84vw); border-radius: 20px; }
-  .lightbox video.phone-lb { max-width: min(440px, 86vw); border-radius: 32px; }
+  .lightbox video,
+  .lightbox img.wide { max-width: min(1200px, 84vw); border-radius: 20px; }
 
   .lb-btn {
     position: fixed; width: 44px; height: 44px; border-radius: 50%;
@@ -282,6 +298,7 @@
     transition: background .15s ease, transform .1s ease;
     z-index: 102;
   }
+  .lb-btn[hidden], .lb-counter[hidden] { display: none; }
   .lb-btn:hover { background: rgba(58,58,60,.95); }
   .lb-close { top: 20px; right: 20px; }
   .lb-prev { left: 20px; top: 50%; transform: translateY(-50%); }
@@ -367,18 +384,16 @@
   @media (max-width: 600px) {
     .grid { grid-template-columns: 1fr; }
     .gallery-nav { display: none; }
-    .phone-item { width: 210px; }
-    .video-item { width: 84vw; }
-    .phone-mockup { border-radius: 28px; padding: 3px; }
-    .phone-screen { border-radius: 25px; }
-    .video-item .phone-mockup { border-radius: 20px; padding: 4px; }
-    .video-item .phone-screen { border-radius: 16px; }
+    .shots-bar { justify-content: center; }
+    .shots-track { gap: 12px; }
+    .shot, .video-card { border-radius: 22px; }
+    .shots-panel[data-group="tablet"] .shot { border-radius: 14px; }
     .lb-prev { left: 10px; }
     .lb-next { right: 10px; }
     .lightbox img,
     .lightbox video { max-width: 90vw; max-height: 78vh; border-radius: 24px; }
-    .lightbox video { border-radius: 14px; }
-    .lightbox video.phone-lb { border-radius: 24px; }
+    .lightbox video,
+    .lightbox img.wide { max-width: 94vw; border-radius: 14px; }
   }
   @media (max-width: 480px) {
     .hero { padding-top: 44px; }
@@ -465,7 +480,7 @@
       <div class="get-card" id="get-helper">
         <span class="get-step"><span class="n">2</span> On your computer</span>
         <h2>Install Rempad Helper</h2>
-        <p class="sub">For macOS and Windows · Version 0.6.4</p>
+        <p class="sub">For macOS and Windows · Version 1.0.0</p>
         <div class="get-actions">
           <!-- Desktop: detected OS -->
           <a class="btn big" id="primary-btn" href="#downloads" hidden>
@@ -494,69 +509,59 @@
     </div>
   </section>
 
-  <!-- Promo videos and app screenshots -->
+  <!-- Promo video and app screenshots -->
   <section class="gallery-section" id="gallery">
     <div class="gallery-head">
       <div>
         <h2 class="section-title">Take a closer look.</h2>
-        <p class="section-sub">Trackpad, keyboard, media and shortcut controls in one app.</p>
-      </div>
-      <div class="gallery-nav">
-        <button type="button" class="nav-circle" id="gal-prev" aria-label="Previous item">
-          <svg><use href="#i-chev-left"/></svg>
-        </button>
-        <button type="button" class="nav-circle" id="gal-next" aria-label="Next item">
-          <svg><use href="#i-chev-right"/></svg>
-        </button>
+        <p class="section-sub">Trackpad, keyboard, TV remote, gamepad and more in one app.</p>
       </div>
     </div>
 
-    <div class="gallery-track" id="gallery-track">
-      <!-- 1st Video: Rempad-Promotion-Video.mp4 (same directory) -->
-      <div class="video-item" id="main-promo-video">
-        <div class="phone-mockup" id="main-promo-video-card" data-type="video" data-src="Rempad-Promotion-Video.mp4" role="button" tabindex="0" aria-label="Play Rempad promotion video">
-          <div class="phone-screen">
-            <video src="Rempad-Promotion-Video.mp4#t=0.5" muted playsinline preload="metadata"></video>
-            <div class="video-overlay">
-              <span class="video-tag"><span class="video-dot"></span>Promo Video</span>
-              <div class="play-pill"><svg><use href="#i-play"/></svg></div>
-            </div>
-          </div>
+    <button type="button" class="video-card" id="main-promo-video" data-src="Rempad-Promotion-Video.mp4" aria-label="Play Rempad promotion video">
+      <img src="assets/image/promo-poster.webp" alt="" width="1640" height="820" loading="lazy" decoding="async">
+      <span class="video-overlay">
+        <span class="video-tag"><span class="video-dot"></span>Promo Video</span>
+        <span class="play-pill"><svg><use href="#i-play"/></svg></span>
+      </span>
+    </button>
+
+    <div class="shots" id="screenshots">
+      <div class="shots-bar">
+        <div class="seg" role="tablist" aria-label="Screenshots by device">
+          <button type="button" role="tab" id="tab-phone" aria-controls="shots-phone" aria-selected="true">Phone</button>
+          <button type="button" role="tab" id="tab-tablet" aria-controls="shots-tablet" aria-selected="false" tabindex="-1">Tablet</button>
+        </div>
+        <div class="gallery-nav">
+          <button type="button" class="nav-circle" id="gal-prev" aria-label="Previous screenshot"><svg><use href="#i-chev-left"/></svg></button>
+          <button type="button" class="nav-circle" id="gal-next" aria-label="Next screenshot"><svg><use href="#i-chev-right"/></svg></button>
         </div>
       </div>
-
-      <!-- 2nd Video: Phone screen size -->
-      <div class="phone-item phone-video-item" id="ipad-video">
-        <div class="phone-mockup" id="ipad-video-card" data-type="video" data-orientation="phone" data-src="https://github.com/rexiox/rexiox.github.io/raw/refs/heads/main/project/rempad/iPad-promotion.mov" role="button" tabindex="0" aria-label="Play iPad promotion video">
-          <div class="phone-screen">
-            <video src="https://github.com/rexiox/rexiox.github.io/raw/refs/heads/main/project/rempad/iPad-promotion.mov#t=0.5" muted playsinline preload="metadata"></video>
-            <div class="video-overlay">
-              <span class="video-tag"><span class="video-dot"></span>iPad Video</span>
-              <div class="play-pill"><svg><use href="#i-play"/></svg></div>
-            </div>
-          </div>
+      <div class="shots-panel" id="shots-phone" data-group="phone" role="tabpanel" aria-labelledby="tab-phone">
+        <div class="shots-track">
+          <button type="button" class="shot" data-title="Control every screen" data-text="Your computer, tablet and TV from one remote." aria-label="Enlarge screenshot: Control every screen"><img src="assets/image/1-phone.webp" alt="Rempad on a phone: Control every screen" width="1080" height="1920" loading="lazy" decoding="async"></button>
+          <button type="button" class="shot" data-title="All your windows in one place" data-text="See every open window and jump straight to it." aria-label="Enlarge screenshot: All your windows in one place"><img src="assets/image/2-phone.webp" alt="Rempad on a phone: All your windows in one place" width="1080" height="1920" loading="lazy" decoding="async"></button>
+          <button type="button" class="shot" data-title="Discover new controls" data-text="Browse remotes and gamepads in the Store." aria-label="Enlarge screenshot: Discover new controls"><img src="assets/image/3-phone.webp" alt="Rempad on a phone: Discover new controls" width="1080" height="1920" loading="lazy" decoding="async"></button>
+          <button type="button" class="shot" data-title="Connects to every device" data-text="Over Wi-Fi, Tailscale or Bluetooth." aria-label="Enlarge screenshot: Connects to every device"><img src="assets/image/4-phone.webp" alt="Rempad on a phone: Connects to every device" width="1080" height="1920" loading="lazy" decoding="async"></button>
+          <button type="button" class="shot" data-title="Mouse and keyboard in one" data-text="A full trackpad and keyboard under your thumbs." aria-label="Enlarge screenshot: Mouse and keyboard in one"><img src="assets/image/5-phone.webp" alt="Rempad on a phone: Mouse and keyboard in one" width="1080" height="1920" loading="lazy" decoding="async"></button>
+          <button type="button" class="shot" data-title="Your desktop, in your hand" data-text="View and control your computer's screen." aria-label="Enlarge screenshot: Your desktop, in your hand"><img src="assets/image/6-phone.webp" alt="Rempad on a phone: Your desktop, in your hand" width="1080" height="1920" loading="lazy" decoding="async"></button>
+          <button type="button" class="shot" data-title="Files, camera and more" data-text="Every tool you need, one tap away." aria-label="Enlarge screenshot: Files, camera and more"><img src="assets/image/7-phone.webp" alt="Rempad on a phone: Files, camera and more" width="1080" height="1920" loading="lazy" decoding="async"></button>
+          <button type="button" class="shot" data-title="One remote for your TV" data-text="Apps, volume and navigation on your phone." aria-label="Enlarge screenshot: One remote for your TV"><img src="assets/image/8-phone.webp" alt="Rempad on a phone: One remote for your TV" width="1080" height="1920" loading="lazy" decoding="async"></button>
+          <button type="button" class="shot" data-title="Your phone, a gamepad" data-text="Pick a controller and start playing." aria-label="Enlarge screenshot: Your phone, a gamepad"><img src="assets/image/9-phone.webp" alt="Rempad on a phone: Your phone, a gamepad" width="1080" height="1920" loading="lazy" decoding="async"></button>
         </div>
       </div>
-
-      <!-- 3rd Video: Phone screen size -->
-      <div class="phone-item phone-video-item" id="promo-video">
-        <div class="phone-mockup" id="promo-video-card" data-type="video" data-orientation="phone" data-src="https://github.com/rexiox/rexiox.github.io/raw/refs/heads/main/project/rempad/promotion.mov" role="button" tabindex="0" aria-label="Play promotion video">
-          <div class="phone-screen">
-            <video src="https://github.com/rexiox/rexiox.github.io/raw/refs/heads/main/project/rempad/promotion.mov#t=0.5" muted playsinline preload="metadata"></video>
-            <div class="video-overlay">
-              <span class="video-tag"><span class="video-dot"></span>iPhone Video</span>
-              <div class="play-pill"><svg><use href="#i-play"/></svg></div>
-            </div>
-          </div>
+      <div class="shots-panel" id="shots-tablet" data-group="tablet" role="tabpanel" aria-labelledby="tab-tablet" hidden>
+        <div class="shots-track">
+          <button type="button" class="shot" data-title="Control every screen" data-text="Your computer, tablet and TV from one remote." aria-label="Enlarge screenshot: Control every screen"><img src="assets/image/1-tablet.webp" alt="Rempad on a tablet: Control every screen" width="1920" height="1080" loading="lazy" decoding="async"></button>
+          <button type="button" class="shot" data-title="All your windows in one place" data-text="See every open window and jump straight to it." aria-label="Enlarge screenshot: All your windows in one place"><img src="assets/image/2-tablet.webp" alt="Rempad on a tablet: All your windows in one place" width="1920" height="1080" loading="lazy" decoding="async"></button>
+          <button type="button" class="shot" data-title="Discover new controls" data-text="Browse remotes and gamepads in the Store." aria-label="Enlarge screenshot: Discover new controls"><img src="assets/image/3-tablet.webp" alt="Rempad on a tablet: Discover new controls" width="1920" height="1080" loading="lazy" decoding="async"></button>
+          <button type="button" class="shot" data-title="Your desktop, in your hand" data-text="View and control your computer's screen." aria-label="Enlarge screenshot: Your desktop, in your hand"><img src="assets/image/4-tablet.webp" alt="Rempad on a tablet: Your desktop, in your hand" width="1920" height="1080" loading="lazy" decoding="async"></button>
+          <button type="button" class="shot" data-title="Files, camera and more" data-text="Every tool you need, one tap away." aria-label="Enlarge screenshot: Files, camera and more"><img src="assets/image/5-tablet.webp" alt="Rempad on a tablet: Files, camera and more" width="1920" height="1080" loading="lazy" decoding="async"></button>
+          <button type="button" class="shot" data-title="Connects to every device" data-text="Over Wi-Fi, Tailscale or Bluetooth." aria-label="Enlarge screenshot: Connects to every device"><img src="assets/image/6-tablet.webp" alt="Rempad on a tablet: Connects to every device" width="1920" height="1080" loading="lazy" decoding="async"></button>
         </div>
       </div>
-
-      <div class="phone-item"><div class="phone-mockup" data-type="image" role="button" tabindex="0" aria-label="Screenshot 1"><div class="phone-screen"><img src="./assets/image/1-phone.png" alt="Rempad screenshot 1" loading="lazy"></div></div></div>
-      <div class="phone-item"><div class="phone-mockup" data-type="image" role="button" tabindex="0" aria-label="Screenshot 2"><div class="phone-screen"><img src="./assets/image/2-phone.png" alt="Rempad screenshot 2" loading="lazy"></div></div></div>
-      <div class="phone-item"><div class="phone-mockup" data-type="image" role="button" tabindex="0" aria-label="Screenshot 3"><div class="phone-screen"><img src="./assets/image/3-phone.png" alt="Rempad screenshot 3" loading="lazy"></div></div></div>
-      <div class="phone-item"><div class="phone-mockup" data-type="image" role="button" tabindex="0" aria-label="Screenshot 4"><div class="phone-screen"><img src="./assets/image/4-phone.png" alt="Rempad screenshot 4" loading="lazy"></div></div></div>
-      <div class="phone-item"><div class="phone-mockup" data-type="image" role="button" tabindex="0" aria-label="Screenshot 5"><div class="phone-screen"><img src="./assets/image/5-phone.png" alt="Rempad screenshot 5" loading="lazy"></div></div></div>
-      <div class="phone-item"><div class="phone-mockup" data-type="image" role="button" tabindex="0" aria-label="Screenshot 6"><div class="phone-screen"><img src="./assets/image/6-phone.png" alt="Rempad screenshot 6" loading="lazy"></div></div></div>
+      <div class="shots-caption"><strong id="shots-title"></strong><span id="shots-text"></span></div>
+      <div class="shots-dots" id="shots-dots"></div>
     </div>
   </section>
 
@@ -598,7 +603,7 @@
 
       <!-- macOS helper -->
       <article class="card" data-os="mac" id="mac">
-        <span class="kicker">Computer · Helper v0.6.4</span>
+        <span class="kicker">Computer · Helper v1.0.0</span>
         <div class="card-head">
           <svg class="os-icon"><use href="#i-apple"/></svg>
           <h3>macOS</h3>
@@ -610,7 +615,7 @@
             <div class="pkg-name">Apple silicon</div>
             <div class="pkg-file">arm64 · M1, M2, M3, M4</div>
           </div>
-          <a class="btn" href="https://github.com/rexiox/rexiox.github.io/raw/refs/heads/main/project/rempad/download/Rempad-Helper-v0.6.4-macos-arm64.dmg" download>
+          <a class="btn" href="https://github.com/rexiox/rexiox.github.io/raw/refs/heads/main/project/rempad/download/Rempad-Helper-v1.0.0-macos-arm64.dmg" download>
             <svg><use href="#i-download"/></svg> .dmg
           </a>
         </div>
@@ -619,7 +624,7 @@
             <div class="pkg-name">Intel</div>
             <div class="pkg-file">x64 · Intel-based Mac</div>
           </div>
-          <a class="btn secondary" href="https://github.com/rexiox/rexiox.github.io/raw/refs/heads/main/project/rempad/download/Rempad-Helper-v0.6.4-macos-x64.dmg" download>
+          <a class="btn secondary" href="https://github.com/rexiox/rexiox.github.io/raw/refs/heads/main/project/rempad/download/Rempad-Helper-v1.0.0-macos-x64.dmg" download>
             <svg><use href="#i-download"/></svg> .dmg
           </a>
         </div>
@@ -627,7 +632,7 @@
 
       <!-- Windows helper -->
       <article class="card" data-os="win" id="win">
-        <span class="kicker">Computer · Helper v0.6.4</span>
+        <span class="kicker">Computer · Helper v1.0.0</span>
         <div class="card-head">
           <svg class="os-icon"><use href="#i-windows"/></svg>
           <h3>Windows</h3>
@@ -639,7 +644,7 @@
             <div class="pkg-name">Setup</div>
             <div class="pkg-file">x64 · Setup wizard (.exe)</div>
           </div>
-          <a class="btn" href="https://github.com/rexiox/rexiox.github.io/raw/refs/heads/main/project/rempad/download/Rempad-Helper-v0.6.4-windows-x64-setup.exe" download>
+          <a class="btn" href="https://github.com/rexiox/rexiox.github.io/raw/refs/heads/main/project/rempad/download/Rempad-Helper-v1.0.0-windows-x64-setup.exe" download>
             <svg><use href="#i-download"/></svg> .exe
           </a>
         </div>
@@ -648,7 +653,7 @@
             <div class="pkg-name">MSI</div>
             <div class="pkg-file">x64 · Windows Installer (.msi)</div>
           </div>
-          <a class="btn secondary" href="https://github.com/rexiox/rexiox.github.io/raw/refs/heads/main/project/rempad/download/Rempad-Helper-v0.6.4-windows-x64.msi" download>
+          <a class="btn secondary" href="https://github.com/rexiox/rexiox.github.io/raw/refs/heads/main/project/rempad/download/Rempad-Helper-v1.0.0-windows-x64.msi" download>
             <svg><use href="#i-download"/></svg> .msi
           </a>
         </div>
@@ -706,8 +711,6 @@
       <a href="https://apps.apple.com/us/app/rempad-remote-control/id6835198683" target="_blank" rel="noopener">App Store</a>
       <a href="https://play.google.com/store/apps/details?id=co.rexiox.rempad" target="_blank" rel="noopener">Google Play</a>
       <a href="#main-promo-video">Promo Video</a>
-      <a href="#ipad-video">iPad Video</a>
-      <a href="#promo-video">iPhone Video</a>
       <a href="privacy-policy.html">Privacy Policy</a>
       <a href="terms-of-use.html">Terms of Use</a>
       <a href="support.html">Support</a>
@@ -821,98 +824,159 @@
   });
   if (navigator.share) document.getElementById("copy-link").textContent = "Share link";
 
-  // ---------- Gallery navigation & Lightbox ----------
-  var track = document.getElementById("gallery-track");
-  var mockups = Array.prototype.slice.call(document.querySelectorAll(".phone-mockup"));
-  var mediaItems = mockups.map(function (m) {
-    var type = m.getAttribute("data-type") || "image";
-    var orientation = m.getAttribute("data-orientation") || "";
-    var src = type === "video" ? m.getAttribute("data-src") : m.querySelector("img").getAttribute("src");
-    return { type: type, orientation: orientation, src: src, el: m };
+  // ---------- Screenshot showcase ----------
+  var behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".seg button"));
+  var dotsEl = document.getElementById("shots-dots");
+  var panels = tabs.map(function (tab) {
+    var el = document.getElementById(tab.getAttribute("aria-controls"));
+    return {
+      el: el, idx: 0,
+      track: el.querySelector(".shots-track"),
+      shots: Array.prototype.slice.call(el.querySelectorAll(".shot"))
+    };
   });
+  var panel = panels[0];
 
+  function setActive(idx) {
+    panel.idx = idx;
+    panel.shots.forEach(function (s, i) { s.classList.toggle("active", i === idx); });
+    Array.prototype.forEach.call(dotsEl.children, function (d, i) { d.setAttribute("aria-current", String(i === idx)); });
+    document.getElementById("shots-title").textContent = panel.shots[idx].getAttribute("data-title");
+    document.getElementById("shots-text").textContent = panel.shots[idx].getAttribute("data-text");
+  }
+  function goTo(idx, how) {
+    idx = (idx + panel.shots.length) % panel.shots.length;
+    var s = panel.shots[idx];
+    panel.track.scrollTo({ left: s.offsetLeft + s.offsetWidth / 2 - panel.track.clientWidth / 2, behavior: how || behavior });
+    if (how === "auto") setActive(idx);
+  }
+  function selectTab(n) {
+    panel = panels[n];
+    tabs.forEach(function (t, i) {
+      t.setAttribute("aria-selected", String(i === n));
+      t.tabIndex = i === n ? 0 : -1;
+      panels[i].el.hidden = i !== n;
+    });
+    dotsEl.textContent = "";
+    panel.shots.forEach(function (s, i) {
+      var d = document.createElement("button");
+      d.type = "button";
+      d.setAttribute("aria-label", "Screenshot " + (i + 1) + ": " + s.getAttribute("data-title"));
+      d.addEventListener("click", function () { goTo(i); });
+      dotsEl.appendChild(d);
+    });
+    goTo(panel.idx, "auto");
+  }
+
+  tabs.forEach(function (t, n) {
+    t.addEventListener("click", function () { selectTab(n); });
+    t.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      e.preventDefault();
+      var next = (n + 1) % tabs.length;
+      selectTab(next); tabs[next].focus();
+    });
+  });
+  panels.forEach(function (p) {
+    p.track.addEventListener("scroll", function () {
+      if (p !== panel) return;
+      var mid = p.track.scrollLeft + p.track.clientWidth / 2, best = 0, dist = Infinity;
+      p.shots.forEach(function (s, i) {
+        var d = Math.abs(s.offsetLeft + s.offsetWidth / 2 - mid);
+        if (d < dist) { dist = d; best = i; }
+      });
+      if (best !== p.idx) setActive(best);
+    }, { passive: true });
+    p.shots.forEach(function (s, i) {
+      s.addEventListener("click", function () { openLightbox(imageItems(p), i, s); });
+    });
+  });
+  document.getElementById("gal-prev").addEventListener("click", function () { goTo(panel.idx - 1); });
+  document.getElementById("gal-next").addEventListener("click", function () { goTo(panel.idx + 1); });
+  window.addEventListener("resize", function () { goTo(panel.idx, "auto"); });
+  selectTab(0);
+
+  // ---------- Lightbox ----------
   var lightbox = document.getElementById("lightbox");
   var lbImg = document.getElementById("lb-img");
   var lbVideo = document.getElementById("lb-video");
   var lbCounter = document.getElementById("lb-counter");
   var lbClose = document.getElementById("lb-close");
-  var currentIdx = 0;
-  var openerEl = null;
+  var lbPrev = document.getElementById("lb-prev");
+  var lbNext = document.getElementById("lb-next");
+  var videoCard = document.getElementById("main-promo-video");
+  var lbItems = [], currentIdx = 0, openerEl = null;
 
-  document.getElementById("gal-prev").addEventListener("click", function () { track.scrollBy({ left: -280, behavior: "smooth" }); });
-  document.getElementById("gal-next").addEventListener("click", function () { track.scrollBy({ left: 280, behavior: "smooth" }); });
-
+  function imageItems(p) {
+    var wide = p.el.getAttribute("data-group") === "tablet";
+    return p.shots.map(function (s) {
+      var img = s.querySelector("img");
+      return { type: "image", src: img.getAttribute("src"), alt: img.alt, wide: wide };
+    });
+  }
   function stopVideo() { lbVideo.pause(); lbVideo.removeAttribute("src"); lbVideo.load(); }
 
-  function showLightbox(idx, triggerEl) {
-    if (idx < 0 || !mediaItems.length) return;
-    openerEl = triggerEl || openerEl || document.activeElement;
-    currentIdx = (idx + mediaItems.length) % mediaItems.length;
-    var item = mediaItems[currentIdx];
-
-    if (item.type === "video") {
-      lbImg.hidden = true; lbImg.removeAttribute("src");
-      lbVideo.hidden = false;
-      lbVideo.classList.toggle("phone-lb", item.orientation === "phone");
+  function showItem(idx) {
+    currentIdx = (idx + lbItems.length) % lbItems.length;
+    var item = lbItems[currentIdx], isVideo = item.type === "video";
+    lbImg.hidden = isVideo; lbVideo.hidden = !isVideo;
+    if (isVideo) {
+      lbImg.removeAttribute("src");
       lbVideo.src = item.src;
-      lbVideo.currentTime = 0;
       lbVideo.play().catch(function () {});
     } else {
       stopVideo();
-      lbVideo.hidden = true; lbImg.hidden = false;
-      lbImg.src = item.src;
-      lbImg.alt = item.el.querySelector("img") ? item.el.querySelector("img").alt : "";
+      lbImg.classList.toggle("wide", item.wide);
+      lbImg.src = item.src; lbImg.alt = item.alt;
+      goTo(currentIdx, "auto");
     }
-
-    lbCounter.textContent = (currentIdx + 1) + " / " + mediaItems.length;
+    lbCounter.textContent = (currentIdx + 1) + " / " + lbItems.length;
+  }
+  function openLightbox(items, idx, opener) {
+    lbItems = items; openerEl = opener;
+    lbPrev.hidden = lbNext.hidden = lbCounter.hidden = items.length < 2;
+    showItem(idx);
     lightbox.classList.add("open");
     lightbox.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
     lbClose.focus();
   }
-
   function closeLightbox() {
+    var wasImage = !lbImg.hidden;
     stopVideo();
     lightbox.classList.remove("open");
     lightbox.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
-    if (openerEl && typeof openerEl.focus === "function") { openerEl.focus(); openerEl = null; }
+    var back = wasImage ? panel.shots[panel.idx] : openerEl;
+    if (back) back.focus({ preventScroll: true });
+    openerEl = null;
+  }
+  function openVideo() {
+    openLightbox([{ type: "video", src: videoCard.getAttribute("data-src") }], 0, videoCard);
   }
 
-  mockups.forEach(function (m, idx) {
-    m.addEventListener("click", function () { showLightbox(idx, m); });
-    m.addEventListener("keydown", function (e) {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); showLightbox(idx, m); }
-    });
-  });
-
+  videoCard.addEventListener("click", openVideo);
   lbClose.addEventListener("click", closeLightbox);
-  document.getElementById("lb-prev").addEventListener("click", function () { showLightbox(currentIdx - 1, openerEl); });
-  document.getElementById("lb-next").addEventListener("click", function () { showLightbox(currentIdx + 1, openerEl); });
+  lbPrev.addEventListener("click", function () { showItem(currentIdx - 1); });
+  lbNext.addEventListener("click", function () { showItem(currentIdx + 1); });
   lightbox.addEventListener("click", function (e) {
     if (e.target === lightbox || e.target === lightbox.querySelector(".lightbox-inner")) closeLightbox();
   });
   document.addEventListener("keydown", function (e) {
     if (!lightbox.classList.contains("open")) return;
     if (e.key === "Escape") closeLightbox();
-    if (e.key === "ArrowLeft") showLightbox(currentIdx - 1, openerEl);
-    if (e.key === "ArrowRight") showLightbox(currentIdx + 1, openerEl);
+    if (lbItems.length < 2) return;
+    if (e.key === "ArrowLeft") showItem(currentIdx - 1);
+    if (e.key === "ArrowRight") showItem(currentIdx + 1);
   });
 
-  // Open a video directly via hash: #main-promo-video, #ipad-video, #promo-video or #video
-  var videoHashes = {
-    "#main-promo-video": ["main-promo-video", "main-promo-video-card"],
-    "#video": ["main-promo-video", "main-promo-video-card"],
-    "#ipad-video": ["ipad-video", "ipad-video-card"],
-    "#promo-video": ["promo-video", "promo-video-card"]
-  };
+  // Open the video directly via hash: #main-promo-video or #video
   function handleVideoHash() {
-    var target = videoHashes[(window.location.hash || "").toLowerCase()];
-    if (!target) return;
-    var item = document.getElementById(target[0]);
-    var card = document.getElementById(target[1]);
-    if (item) item.scrollIntoView({ behavior: "smooth", block: "center", inline: "start" });
-    setTimeout(function () { showLightbox(mockups.indexOf(card), card); }, 220);
+    var hash = (window.location.hash || "").toLowerCase();
+    if (hash !== "#main-promo-video" && hash !== "#video") return;
+    videoCard.scrollIntoView({ behavior: behavior, block: "center" });
+    setTimeout(openVideo, 220);
   }
   window.addEventListener("hashchange", handleVideoHash);
 
