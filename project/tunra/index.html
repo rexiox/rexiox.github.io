@@ -148,18 +148,26 @@
   }
   .nav-circle:hover { background: var(--bubble); }
   .nav-circle svg { width: 18px; height: 18px; }
+  .seg { display: flex; width: fit-content; margin: 24px auto 0; padding: 4px; border-radius: 999px; background: color-mix(in srgb, var(--text) 8%, transparent); }
+  .seg button {
+    border: 0; background: none; color: var(--muted); font: inherit; font-size: 15px; font-weight: 600;
+    padding: 7px 22px; border-radius: 999px; cursor: pointer; transition: background .2s ease, color .2s ease;
+  }
+  .seg button[aria-selected="true"] { background: var(--card); color: var(--text); box-shadow: 0 1px 5px rgba(0,0,0,.14); }
   .shots-panel { --w: min(300px, 68vw); margin-inline: calc(50% - 50vw); }
+  .shots-panel[data-group="tablet"] { --w: min(760px, 84vw); }
   .shots-track {
     position: relative; display: flex; gap: 20px; overflow-x: auto;
     padding: 28px calc(50% - var(--w) / 2) 72px; scroll-snap-type: x mandatory; scrollbar-width: none;
   }
   .shots-track::-webkit-scrollbar { display: none; }
   .shot {
-    flex: 0 0 var(--w); aspect-ratio: 9 / 16; padding: 0; border: 0; border-radius: 28px; overflow: hidden;
+    flex: 0 0 var(--w); aspect-ratio: 1080 / 2348; padding: 0; border: 0; border-radius: 28px; overflow: hidden;
     background: #0a0a0c; cursor: zoom-in; scroll-snap-align: center; transform: scale(.9); opacity: .5;
     box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 12%, transparent);
     transition: transform .4s cubic-bezier(.2,.8,.2,1), opacity .4s ease, box-shadow .4s ease;
   }
+  .shots-panel[data-group="tablet"] .shot { aspect-ratio: 4 / 3; }
   .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .shot:hover { opacity: .8; }
   .shot.active {
@@ -209,6 +217,7 @@
   }
   .lightbox.open { opacity: 1; visibility: visible; }
   .lightbox img { max-width: min(480px, 88vw); max-height: 84vh; border-radius: 28px; display: block; }
+  .lightbox img.wide { max-width: min(1200px, 84vw); border-radius: 20px; }
   .lb-btn {
     position: fixed; width: 44px; height: 44px; border-radius: 50%; z-index: 2;
     border: 1px solid rgba(255,255,255,.25); background: rgba(28,26,40,.85); color: #fff;
@@ -242,6 +251,7 @@
     .shots-head { justify-content: center; }
     .shots-track { gap: 12px; }
     .shot { border-radius: 22px; }
+    .shots-panel[data-group="tablet"] .shot { border-radius: 14px; }
   }
   @media (max-width: 540px) {
     .hero { padding-top: 32px; }
@@ -341,16 +351,30 @@
         <button type="button" class="nav-circle" id="gal-next" aria-label="Next screenshot"><svg><use href="#i-chev-right"/></svg></button>
       </div>
     </div>
-    <div class="shots-panel">
-      <div class="shots-track" id="track">
-        <button type="button" class="shot" data-title="One assistant. Even offline." data-text="Chat, files, images, reminders and web search in one app." aria-label="Enlarge screenshot: One assistant. Even offline."><img src="assets/image/01.jpg" alt="Tunra screenshot: One assistant. Even offline." width="1080" height="1920" loading="lazy" decoding="async"></button>
-        <button type="button" class="shot" data-title="AI chat, fully offline" data-text="The model runs on your phone, so you can chat without a connection." aria-label="Enlarge screenshot: AI chat, fully offline"><img src="assets/image/02.jpg" alt="Tunra screenshot: AI chat, fully offline" width="1080" height="1920" loading="lazy" decoding="async"></button>
-        <button type="button" class="shot" data-title="Ask anything, get answers" data-text="Turn on web search for current topics, with sources to check." aria-label="Enlarge screenshot: Ask anything, get answers"><img src="assets/image/03.jpg" alt="Tunra screenshot: Ask anything, get answers" width="1080" height="1920" loading="lazy" decoding="async"></button>
-        <button type="button" class="shot" data-title="Just ask, Tunra does it" data-text="Set an alarm or check the weather from one message." aria-label="Enlarge screenshot: Just ask, Tunra does it"><img src="assets/image/04.jpg" alt="Tunra screenshot: Just ask, Tunra does it" width="1080" height="1920" loading="lazy" decoding="async"></button>
-        <button type="button" class="shot" data-title="Pick a model, download it" data-text="Starter kits, models, voices and characters in the Store." aria-label="Enlarge screenshot: Pick a model, download it"><img src="assets/image/05.jpg" alt="Tunra screenshot: Pick a model, download it" width="1080" height="1920" loading="lazy" decoding="async"></button>
-        <button type="button" class="shot" data-title="A project for every task" data-text="Keep chats, files and instructions together." aria-label="Enlarge screenshot: A project for every task"><img src="assets/image/06.jpg" alt="Tunra screenshot: A project for every task" width="1080" height="1920" loading="lazy" decoding="async"></button>
-        <button type="button" class="shot" data-title="Set it once, let it run" data-text="Schedule tasks that remind you or run on their own." aria-label="Enlarge screenshot: Set it once, let it run"><img src="assets/image/07.jpg" alt="Tunra screenshot: Set it once, let it run" width="1080" height="1920" loading="lazy" decoding="async"></button>
-        <button type="button" class="shot" data-title="Your server, in your pocket" data-text="Chat with a model running on your computer or server." aria-label="Enlarge screenshot: Your server, in your pocket"><img src="assets/image/08.jpg" alt="Tunra screenshot: Your server, in your pocket" width="1080" height="1920" loading="lazy" decoding="async"></button>
+    <div class="seg" role="tablist" aria-label="Screenshots by device">
+      <button type="button" role="tab" id="tab-phone" aria-controls="shots-phone" aria-selected="true">Phone</button>
+      <button type="button" role="tab" id="tab-tablet" aria-controls="shots-tablet" aria-selected="false" tabindex="-1">Tablet</button>
+    </div>
+    <div class="shots-panel" id="shots-phone" data-group="phone" role="tabpanel" aria-labelledby="tab-phone">
+      <div class="shots-track">
+        <button type="button" class="shot" data-title="One assistant. Even offline." data-text="Chat, files, images, reminders and web search in one app." aria-label="Enlarge screenshot: One assistant. Even offline."><img src="assets/image/1-phone.webp" alt="Tunra on a phone: One assistant. Even offline." width="1080" height="2348" loading="lazy" decoding="async"></button>
+        <button type="button" class="shot" data-title="AI chat, fully offline" data-text="The model runs on your phone, so you can chat without a connection." aria-label="Enlarge screenshot: AI chat, fully offline"><img src="assets/image/2-phone.webp" alt="Tunra on a phone: AI chat, fully offline" width="1080" height="2348" loading="lazy" decoding="async"></button>
+        <button type="button" class="shot" data-title="Imagine it, generate it" data-text="Create AI images completely offline." aria-label="Enlarge screenshot: Imagine it, generate it"><img src="assets/image/3-phone.webp" alt="Tunra on a phone: Imagine it, generate it" width="1080" height="2348" loading="lazy" decoding="async"></button>
+        <button type="button" class="shot" data-title="Ask anything, get answers" data-text="Turn on web search for current topics, with sources to check." aria-label="Enlarge screenshot: Ask anything, get answers"><img src="assets/image/4-phone.webp" alt="Tunra on a phone: Ask anything, get answers" width="1080" height="2348" loading="lazy" decoding="async"></button>
+        <button type="button" class="shot" data-title="Just ask, Tunra does it" data-text="Set an alarm or check the weather from one message." aria-label="Enlarge screenshot: Just ask, Tunra does it"><img src="assets/image/5-phone.webp" alt="Tunra on a phone: Just ask, Tunra does it" width="1080" height="2348" loading="lazy" decoding="async"></button>
+        <button type="button" class="shot" data-title="Pick a model, download it" data-text="Starter kits, models, voices and characters in the Store." aria-label="Enlarge screenshot: Pick a model, download it"><img src="assets/image/6-phone.webp" alt="Tunra on a phone: Pick a model, download it" width="1080" height="2348" loading="lazy" decoding="async"></button>
+        <button type="button" class="shot" data-title="A project for every task" data-text="Keep chats, files and instructions together." aria-label="Enlarge screenshot: A project for every task"><img src="assets/image/7-phone.webp" alt="Tunra on a phone: A project for every task" width="1080" height="2348" loading="lazy" decoding="async"></button>
+        <button type="button" class="shot" data-title="Set it once, let it run" data-text="Schedule tasks that remind you or run on their own." aria-label="Enlarge screenshot: Set it once, let it run"><img src="assets/image/8-phone.webp" alt="Tunra on a phone: Set it once, let it run" width="1080" height="2348" loading="lazy" decoding="async"></button>
+        <button type="button" class="shot" data-title="Your server, in your pocket" data-text="Chat with a model running on your computer or server." aria-label="Enlarge screenshot: Your server, in your pocket"><img src="assets/image/9-phone.webp" alt="Tunra on a phone: Your server, in your pocket" width="1080" height="2348" loading="lazy" decoding="async"></button>
+      </div>
+    </div>
+    <div class="shots-panel" id="shots-tablet" data-group="tablet" role="tabpanel" aria-labelledby="tab-tablet" hidden>
+      <div class="shots-track">
+        <button type="button" class="shot" data-title="One assistant. Even offline." data-text="Chat, files, images, reminders and web search in one app." aria-label="Enlarge screenshot: One assistant. Even offline."><img src="assets/image/1-tablet.webp" alt="Tunra on a tablet: One assistant. Even offline." width="1920" height="1440" loading="lazy" decoding="async"></button>
+        <button type="button" class="shot" data-title="Just ask, Tunra does it" data-text="Set an alarm or check the weather from one message." aria-label="Enlarge screenshot: Just ask, Tunra does it"><img src="assets/image/2-tablet.webp" alt="Tunra on a tablet: Just ask, Tunra does it" width="1920" height="1440" loading="lazy" decoding="async"></button>
+        <button type="button" class="shot" data-title="A project for every task" data-text="Keep chats, files and instructions together." aria-label="Enlarge screenshot: A project for every task"><img src="assets/image/3-tablet.webp" alt="Tunra on a tablet: A project for every task" width="1920" height="1440" loading="lazy" decoding="async"></button>
+        <button type="button" class="shot" data-title="Set it once, let it run" data-text="Schedule tasks that remind you or run on their own." aria-label="Enlarge screenshot: Set it once, let it run"><img src="assets/image/4-tablet.webp" alt="Tunra on a tablet: Set it once, let it run" width="1920" height="1440" loading="lazy" decoding="async"></button>
+        <button type="button" class="shot" data-title="Pick a model, download it" data-text="Starter kits, models, voices and characters in the Store." aria-label="Enlarge screenshot: Pick a model, download it"><img src="assets/image/5-tablet.webp" alt="Tunra on a tablet: Pick a model, download it" width="1920" height="1440" loading="lazy" decoding="async"></button>
       </div>
     </div>
     <div class="shots-caption"><strong id="shots-title"></strong><span id="shots-text"></span></div>
@@ -504,49 +528,78 @@
   }
 
   // ---------- Screenshots ----------
-  var track = $("track"), dots = $("shots-dots"), idx = 0;
-  var shots = Array.prototype.slice.call(track.querySelectorAll(".shot"));
+  var dots = $("shots-dots");
+  var list = function (nodes) { return Array.prototype.slice.call(nodes); };
+  var tabs = list(document.querySelectorAll(".seg button"));
+  var panels = tabs.map(function (t) {
+    var el = $(t.getAttribute("aria-controls"));
+    return { el: el, idx: 0, track: el.querySelector(".shots-track"), shots: list(el.querySelectorAll(".shot")) };
+  });
+  var panel = panels[0];
   function setActive(n) {
-    idx = n;
-    shots.forEach(function (s, i) { s.classList.toggle("active", i === n); });
-    Array.prototype.forEach.call(dots.children, function (d, i) { d.setAttribute("aria-current", String(i === n)); });
-    $("shots-title").textContent = shots[n].getAttribute("data-title");
-    $("shots-text").textContent = shots[n].getAttribute("data-text");
+    panel.idx = n;
+    panel.shots.forEach(function (s, i) { s.classList.toggle("active", i === n); });
+    list(dots.children).forEach(function (d, i) { d.setAttribute("aria-current", String(i === n)); });
+    $("shots-title").textContent = panel.shots[n].getAttribute("data-title");
+    $("shots-text").textContent = panel.shots[n].getAttribute("data-text");
   }
   function goTo(n, how) {
-    n = (n + shots.length) % shots.length;
-    var s = shots[n];
-    track.scrollTo({ left: s.offsetLeft + s.offsetWidth / 2 - track.clientWidth / 2, behavior: how || (reduced ? "auto" : "smooth") });
+    n = (n + panel.shots.length) % panel.shots.length;
+    var s = panel.shots[n], t = panel.track;
+    t.scrollTo({ left: s.offsetLeft + s.offsetWidth / 2 - t.clientWidth / 2, behavior: how || (reduced ? "auto" : "smooth") });
     if (how === "auto") setActive(n);
   }
-  shots.forEach(function (s, i) {
-    var d = document.createElement("button");
-    d.type = "button";
-    d.setAttribute("aria-label", "Screenshot " + (i + 1) + ": " + s.getAttribute("data-title"));
-    d.addEventListener("click", function () { goTo(i); });
-    dots.appendChild(d);
-    s.addEventListener("click", function () { openBox(i); });
-  });
-  track.addEventListener("scroll", function () {
-    var mid = track.scrollLeft + track.clientWidth / 2, best = 0, dist = Infinity;
-    shots.forEach(function (s, i) {
-      var d = Math.abs(s.offsetLeft + s.offsetWidth / 2 - mid);
-      if (d < dist) { dist = d; best = i; }
+  function selectTab(n) {
+    panel = panels[n];
+    tabs.forEach(function (t, i) {
+      t.setAttribute("aria-selected", String(i === n));
+      t.tabIndex = i === n ? 0 : -1;
+      panels[i].el.hidden = i !== n;
     });
-    if (best !== idx) setActive(best);
-  }, { passive: true });
-  $("gal-prev").addEventListener("click", function () { goTo(idx - 1); });
-  $("gal-next").addEventListener("click", function () { goTo(idx + 1); });
-  window.addEventListener("resize", function () { goTo(idx, "auto"); });
-  goTo(0, "auto");
+    dots.textContent = "";
+    panel.shots.forEach(function (s, i) {
+      var d = document.createElement("button");
+      d.type = "button";
+      d.setAttribute("aria-label", "Screenshot " + (i + 1) + ": " + s.getAttribute("data-title"));
+      d.addEventListener("click", function () { goTo(i); });
+      dots.appendChild(d);
+    });
+    goTo(panel.idx, "auto");
+  }
+  tabs.forEach(function (t, n) {
+    t.addEventListener("click", function () { selectTab(n); });
+    t.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      e.preventDefault();
+      var next = (n + 1) % tabs.length;
+      selectTab(next); tabs[next].focus();
+    });
+  });
+  panels.forEach(function (p) {
+    p.track.addEventListener("scroll", function () {
+      if (p !== panel) return;
+      var mid = p.track.scrollLeft + p.track.clientWidth / 2, best = 0, dist = Infinity;
+      p.shots.forEach(function (s, i) {
+        var d = Math.abs(s.offsetLeft + s.offsetWidth / 2 - mid);
+        if (d < dist) { dist = d; best = i; }
+      });
+      if (best !== p.idx) setActive(best);
+    }, { passive: true });
+    p.shots.forEach(function (s, i) { s.addEventListener("click", function () { openBox(i); }); });
+  });
+  $("gal-prev").addEventListener("click", function () { goTo(panel.idx - 1); });
+  $("gal-next").addEventListener("click", function () { goTo(panel.idx + 1); });
+  window.addEventListener("resize", function () { goTo(panel.idx, "auto"); });
+  selectTab(0);
 
   // ---------- Lightbox ----------
   var box = $("lightbox"), boxImg = $("lb-img"), boxIdx = 0;
   function show(n) {
-    boxIdx = (n + shots.length) % shots.length;
-    var img = shots[boxIdx].querySelector("img");
+    boxIdx = (n + panel.shots.length) % panel.shots.length;
+    var img = panel.shots[boxIdx].querySelector("img");
+    boxImg.classList.toggle("wide", panel === panels[1]);
     boxImg.src = img.getAttribute("src"); boxImg.alt = img.alt;
-    $("lb-counter").textContent = (boxIdx + 1) + " / " + shots.length;
+    $("lb-counter").textContent = (boxIdx + 1) + " / " + panel.shots.length;
     goTo(boxIdx, "auto");
   }
   function openBox(n) {
@@ -558,7 +611,7 @@
   function closeBox() {
     box.classList.remove("open");
     document.body.style.overflow = "";
-    shots[boxIdx].focus({ preventScroll: true });
+    panel.shots[boxIdx].focus({ preventScroll: true });
   }
   $("lb-close").addEventListener("click", closeBox);
   $("lb-prev").addEventListener("click", function () { show(boxIdx - 1); });
